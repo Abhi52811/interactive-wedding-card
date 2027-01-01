@@ -76,20 +76,6 @@ window.WEDDING_CONFIG = {
         "An evening of music, dance and melodies celebrating two hearts becoming one."
     },
     {
-      id: "bhaat",
-      name: "Bhaat",
-      subtitle: "SACRED FAMILY TRADITION",
-      svgType: "baraat",
-      icon: "🪷",
-      day: "25th January 2027",
-      time: "11:00 AM onwards",
-      venue: "Eden Garden and Resorts, Jaipur",
-      dressCode: "Traditional Ethnic",
-      swatchHex: "#c3a05c",
-      description:
-        "A cherished family ritual of love, blessings, and warm traditions."
-    },
-    {
       id: "wedding",
       name: "Wedding",
       subtitle: "SEVEN SACRED PROMISES",
