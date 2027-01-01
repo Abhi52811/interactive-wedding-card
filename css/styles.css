@@ -239,12 +239,11 @@ button {
   inset: 0;
   z-index: 1000;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #fbfcf9 0%, #e4ede5 100%);
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  background: transparent;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .envelope-overlay.is-open {
-  background: transparent;
   pointer-events: none;
 }
 
@@ -266,7 +265,7 @@ button {
   position: absolute;
   inset: 0;
   background-color: #eef4ee;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.45s ease 0.72s;
 }
 
 .envelope-flap--left {
@@ -302,7 +301,7 @@ button {
 }
 
 .envelope-overlay.is-open .envelope-flap--top {
-  transform: translate3d(0, -105%, 0) rotateX(65deg);
+  transform: translate3d(0, -105%, 0);
   opacity: 0;
 }
 
@@ -328,8 +327,8 @@ button {
   bottom: 0;
   width: 52%;
   z-index: 2;
-  background: linear-gradient(90deg, rgba(20, 77, 56, 0.08), rgba(251, 252, 249, 0.55), rgba(20, 77, 56, 0.06));
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  background: linear-gradient(90deg, rgba(20, 77, 56, 0.14), rgba(251, 252, 249, 0.78), rgba(20, 77, 56, 0.12));
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.4s ease 0.9s;
   pointer-events: none;
 }
 
@@ -364,11 +363,11 @@ button {
   background: linear-gradient(90deg, #0f3a2a, #1b6046 50%, #0f3a2a);
   border-left: 1px solid rgba(201, 166, 91, 0.7);
   border-right: 1px solid rgba(201, 166, 91, 0.7);
-  transition: transform 0.75s ease, opacity 0.55s ease;
+  transition: transform 0.35s ease, opacity 0.35s ease;
 }
 
 .envelope-overlay.is-open .envelope-ribbon-v {
-  transform: translate3d(-50%, 0, 0) scaleY(0.15);
+  transform: translate3d(-50%, 0, 0) scaleY(0.1);
   opacity: 0;
 }
 
@@ -382,7 +381,7 @@ button {
   width: 170px;
   height: 70px;
   pointer-events: none;
-  transition: transform 0.65s ease, opacity 0.5s ease;
+  transition: transform 0.35s ease, opacity 0.35s ease;
 }
 
 .envelope-bow__loop {
@@ -434,11 +433,11 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: transform 0.55s ease, opacity 0.45s ease;
+  transition: transform 0.32s ease, opacity 0.32s ease;
 }
 
 .envelope-overlay.is-open .envelope-center {
-  transform: translate3d(-50%, -50%, 0) scale(1.12);
+  transform: translate3d(-50%, -50%, 0) scale(0.5);
   opacity: 0;
 }
 
