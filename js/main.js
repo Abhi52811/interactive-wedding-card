@@ -50,19 +50,6 @@
     setText("heroInviteLine", parents.inviteLine || "");
     setText("heroInvocation", couple.invocation || "");
 
-    const heroBackdrop = $("heroBackdrop");
-    if (heroBackdrop && couple.heroImage) {
-      let heroImg = heroBackdrop.querySelector("img.hero__photo");
-      if (!heroImg) {
-        heroBackdrop.innerHTML = `<img class="hero__photo" src="${escapeHtml(
-          couple.heroImage
-        )}" alt="${escapeHtml(brideName)} &amp; ${escapeHtml(groomName)}" loading="eager" />`;
-      } else {
-        heroImg.src = couple.heroImage;
-        heroImg.alt = `${brideName} & ${groomName}`;
-      }
-    }
-
     const dateParts = String(wedding.displayDate || "FRIDAY, 12 FEBRUARY 2027").split(",");
     const dayStr = wedding.displayDay || (dateParts.length > 1 ? dateParts[0].trim() : "FRIDAY");
     const dateStr = dateParts.length > 1 ? dateParts.slice(1).join(",").trim() : dateParts[0].trim();
@@ -556,12 +543,12 @@
 
   function getStorySvg(sceneType) {
     const scenes = {
-      "first-meet": `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#efe2d7"/><path d="M45 64 Q80 28 115 64 Z" fill="#6e1f2f"/><path d="M80 64 V95 Q80 102 74 102" fill="none" stroke="#4a2b20" stroke-width="2.4" stroke-linecap="round"/><line x1="36" y1="22" x2="31" y2="34" stroke="#c3a05c" stroke-width="1.5"/><line x1="124" y1="24" x2="119" y2="36" stroke="#c3a05c" stroke-width="1.5"/></svg>`,
-      "coffee-rain": `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#ece0d5"/><rect x="52" y="54" width="56" height="36" rx="8" fill="#6e1f2f"/><path d="M108 62 H118 A8 8 0 0 1 118 78 H108" fill="none" stroke="#6e1f2f" stroke-width="3"/><path d="M68 44 Q64 34 70 28 M84 44 Q80 34 86 28" fill="none" stroke="#c3a05c" stroke-width="2" stroke-linecap="round"/><ellipse cx="80" cy="94" rx="38" ry="6" fill="#c3a05c" opacity="0.4"/></svg>`,
-      "jaipur-trip": `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#f3dcc8"/><circle cx="118" cy="34" r="14" fill="#e4a828" opacity="0.8"/><path d="M24 94 V56 L42 42 L60 56 V94 M60 94 V48 L80 32 L100 48 V94 M100 94 V58 L118 44 L136 58 V94 Z" fill="#b86b66"/><path d="M72 94 V72 A8 8 0 0 1 88 72 V94 Z" fill="#6e1f2f"/></svg>`,
-      proposal: `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#2c1620"/><circle cx="80" cy="56" r="24" fill="none" stroke="#c3a05c" stroke-width="3"/><polygon points="80,22 90,32 80,40 70,32" fill="#f6ece5" stroke="#c3a05c" stroke-width="1.5"/><circle cx="40" cy="88" r="3" fill="#f3d68b"/><circle cx="120" cy="88" r="3" fill="#f3d68b"/><path d="M20 98 Q80 88 140 98" stroke="#c3a05c" stroke-width="1.4" fill="none"/></svg>`
+      "haldi-bloom": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f6ece5"/><circle cx="110" cy="78" r="46" fill="#f3dfc1" stroke="#c3a05c" stroke-width="1.4"/><circle cx="110" cy="78" r="34" fill="#e9b949" opacity="0.25"/><path d="M74 96 Q110 132 146 96" fill="none" stroke="#c3a05c" stroke-width="2"/><circle cx="88" cy="74" r="10" fill="#e4a828" opacity="0.85"/><circle cx="110" cy="62" r="12" fill="#d98a96" opacity="0.85"/><circle cx="132" cy="74" r="10" fill="#e4a828" opacity="0.85"/><path d="M96 112 Q110 100 124 112" fill="none" stroke="#6e1f2f" stroke-width="2" stroke-linecap="round"/></svg>`,
+      "sangeet-night": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f2e4dc"/><path d="M40 155 V75 Q110 22 180 75 V155 Z" fill="#6e1f2f" opacity="0.92"/><circle cx="76" cy="68" r="2.2" fill="#f3dfaa"/><circle cx="144" cy="64" r="2.5" fill="#f3dfaa"/><circle cx="110" cy="48" r="2" fill="#f6ece5"/><path d="M92 114 V82 L126 74 V106" fill="none" stroke="#c3a05c" stroke-width="2.6" stroke-linecap="round"/><circle cx="86" cy="116" r="7" fill="#c3a05c"/><circle cx="120" cy="108" r="7" fill="#c3a05c"/></svg>`,
+      "jaipur-palace": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f6e7dc"/><circle cx="164" cy="46" r="18" fill="#e9b949" opacity="0.45"/><path d="M32 142 V88 L56 68 L80 88 V142 M80 142 V74 L110 48 L140 74 V142 M140 142 V88 L164 68 L188 88 V142 Z" fill="#d9b4a9" stroke="#6e1f2f" stroke-width="1.3"/><path d="M98 142 V108 A12 12 0 0 1 122 108 V142 Z" fill="#6e1f2f"/><path d="M24 142 H196" stroke="#c3a05c" stroke-width="2" stroke-linecap="round"/></svg>`,
+      "sacred-vows": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f5e9e1"/><circle cx="110" cy="86" r="48" fill="none" stroke="#c3a05c" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M62 142 V76 Q110 34 158 76 V142" fill="none" stroke="#6e1f2f" stroke-width="2"/><path d="M110 64 C122 82 126 98 110 116 C94 98 98 82 110 64 Z" fill="#d97706" opacity="0.88"/><path d="M110 78 C117 90 118 102 110 114 C102 102 103 90 110 78 Z" fill="#fbbf24"/><path d="M84 122 H136" stroke="#6e1f2f" stroke-width="3" stroke-linecap="round"/></svg>`
     };
-    return scenes[sceneType] || scenes["first-meet"];
+    return scenes[sceneType] || scenes["haldi-bloom"];
   }
 
   function createCarousel({ trackId, dotsId, prevId, nextId, cardClass, items, renderCard }) {
@@ -681,15 +668,7 @@
       cardClass: "story-card",
       items: cfg.story || [],
       renderCard: (st) => `
-        <div class="story-card__media">
-          ${
-            st.image
-              ? `<img class="story-card__img" src="${escapeHtml(st.image)}" alt="${escapeHtml(
-                  st.title || st.caption || "Wedding moment"
-                )}" loading="lazy" />`
-              : getStorySvg(st.sceneType)
-          }
-        </div>
+        <div class="story-card__media">${getStorySvg(st.sceneType)}</div>
         <div class="story-card__caption-pill">
           <span class="story-card__year">${escapeHtml(st.year || "")} · ${escapeHtml(st.location || "")}</span>
           <p class="story-card__caption">${escapeHtml(st.title || "")} — ${escapeHtml(st.caption || "")}</p>

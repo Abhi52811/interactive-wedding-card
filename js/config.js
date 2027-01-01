@@ -12,7 +12,6 @@ window.WEDDING_CONFIG = {
     title: "SHUBH VIVAAH",
     subtitle: "A WEDDING INVITATION",
     hashtag: "#SwatiWedsParag",
-    heroImage: "assets/images/hero.jpg",
     invocation:
       "श्री गणेशाय नमः | वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
   },
@@ -106,48 +105,35 @@ window.WEDDING_CONFIG = {
     {
       id: "story-1",
       year: "24 Jan 2027",
-      title: "Haldi & Sangeet",
-      image: "assets/images/story-1.jpg",
-      sceneType: "first-meet",
+      title: "Haldi & Morning Blessings",
+      sceneType: "haldi-bloom",
       location: "Jaipur",
       caption: "Haldi on Our Hands, Happiness in Our Hearts!"
     },
     {
       id: "story-2",
-      year: "24–25 Jan 2027",
-      title: "Sangeet & Wedding",
-      image: "assets/images/story-2.jpg",
-      sceneType: "coffee-rain",
+      year: "24 Jan 2027",
+      title: "Mahila Sangeet",
+      sceneType: "sangeet-night",
       location: "Jaipur",
       caption:
         "An evening of music, dance and melodies celebrating two hearts becoming one."
     },
     {
-      id: "gallery-1",
-      year: "24–25 Jan 2027",
-      title: "Joyful Celebrations",
-      image: "assets/images/gallery-1.jpg",
-      sceneType: "jaipur-trip",
-      location: "Jaipur",
-      caption: "Two hearts, one rhythm, and a lifetime of togetherness."
-    },
-    {
-      id: "gallery-2",
-      year: "24 Jan 2027",
+      id: "story-3",
+      year: "25 Jan 2027",
       title: "Eden Garden & Resorts",
-      image: "assets/images/gallery-2.jpg",
-      sceneType: "jaipur-trip",
+      sceneType: "jaipur-palace",
       location: "Kesar Circle, Jaipur",
       caption:
-        "Surrounded by family blessings, music, and marigold blooms."
+        "Surrounded by family blessings, marigold blooms, and timeless traditions."
     },
     {
-      id: "gallery-3",
+      id: "story-4",
       year: "25 Jan 2027",
-      title: "The Wedding",
-      image: "assets/images/gallery-3.jpg",
-      sceneType: "proposal",
-      location: "Eden Garden & Resorts",
+      title: "Seven Sacred Promises",
+      sceneType: "sacred-vows",
+      location: "The Wedding",
       caption:
         "One sacred bond, seven promises, countless moments of togetherness."
     }

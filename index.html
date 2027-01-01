@@ -159,9 +159,39 @@
     <!-- 1. HERO SECTION (100vh) -->
     <section id="hero" class="section hero" aria-label="Wedding Invitation Hero">
       <div class="hero__arch-frame">
-        <!-- Couple Portrait Photo Backdrop -->
+        <!-- Full-Arch Soft Ivory/Blush/Gold Gradient & Subtle Mandala Watermark -->
         <div id="heroBackdrop" class="hero__backdrop">
-          <img src="assets/images/hero.jpg" alt="Swati and Parag wedding illustration" class="hero__portrait-img" />
+          <svg class="hero__portrait-svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroGlow" cx="50%" cy="44%" r="65%">
+                <stop offset="0%" stop-color="#fdf8f4" />
+                <stop offset="55%" stop-color="#f5e3db" />
+                <stop offset="100%" stop-color="#e8c8be" />
+              </radialGradient>
+              <radialGradient id="heroGoldHalo" cx="50%" cy="45%" r="48%">
+                <stop offset="0%" stop-color="#c3a05c" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#c3a05c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="400" height="560" fill="url(#heroGlow)" />
+            <circle cx="200" cy="255" r="190" fill="url(#heroGoldHalo)" />
+            <!-- Subtle Mandala / Floral Watermark -->
+            <g stroke="#c3a05c" stroke-width="1" fill="none" opacity="0.22">
+              <circle cx="200" cy="260" r="140" stroke-dasharray="4 6" />
+              <circle cx="200" cy="260" r="110" />
+              <circle cx="200" cy="260" r="78" stroke-dasharray="2 5" />
+              <path d="M200 112 Q226 168 200 220 Q174 168 200 112 Z" />
+              <path d="M200 408 Q226 352 200 300 Q174 352 200 408 Z" />
+              <path d="M52 260 Q108 234 160 260 Q108 286 52 260 Z" />
+              <path d="M348 260 Q292 234 240 260 Q292 286 348 260 Z" />
+            </g>
+            <!-- Delicate Inner Arch Filigree -->
+            <path d="M44 560 V190 Q200 54 356 190 V560" fill="none" stroke="#c3a05c" stroke-width="1.2" opacity="0.32" />
+            <!-- Soft Floral Bokeh -->
+            <circle cx="92" cy="148" r="24" fill="#fffaf6" opacity="0.35" />
+            <circle cx="312" cy="176" r="30" fill="#fffaf6" opacity="0.28" />
+            <circle cx="288" cy="410" r="38" fill="#f3d6ce" opacity="0.25" />
+          </svg>
         </div>
 
         <div class="hero__content">
