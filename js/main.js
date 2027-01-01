@@ -526,10 +526,6 @@
     }
 
     const calBtn = $("addToCalendarBtn");
-    const calOptions = $("calendarOptions");
-    const googleLink = $("googleCalLink");
-    const icsBtn = $("icsDownloadBtn");
-
     const couple = cfg.couple || {};
     const venue = cfg.venue || {};
     const start = new Date(Number.isNaN(targetMs) ? "2027-01-25T19:00:00+05:30" : targetMs);
@@ -541,19 +537,14 @@
     const location = venue.fullAddress || venue.name || "Jaipur";
     const desc = `${couple.title || "Shubh Vivaah"} · ${venue.mapsUrl || ""}`;
 
-    if (googleLink) {
-      const params = new URLSearchParams({
-        action: "TEMPLATE",
-        text: title,
-        dates: `${toCalDate(start)}/${toCalDate(end)}`,
-        location,
-        details: desc
-      });
-      googleLink.setAttribute(
-        "href",
-        `https://calendar.google.com/calendar/render?${params.toString()}`
-      );
-    }
+    const googleParams = new URLSearchParams({
+      action: "TEMPLATE",
+      text: title,
+      dates: `${toCalDate(start)}/${toCalDate(end)}`,
+      location,
+      details: desc
+    });
+    const googleUrl = `https://calendar.google.com/calendar/render?${googleParams.toString()}`;
 
     function downloadIcs() {
       const ics = [
@@ -583,18 +574,22 @@
       URL.revokeObjectURL(url);
     }
 
-    if (icsBtn) {
-      icsBtn.addEventListener("click", downloadIcs);
-    }
-
     if (calBtn) {
-      calBtn.setAttribute("aria-expanded", "false");
       calBtn.addEventListener("click", () => {
-        if (calOptions) {
-          const isOpen = calOptions.classList.toggle("is-open");
-          calBtn.setAttribute("aria-expanded", String(isOpen));
-        } else {
+        const isApple = /iPad|iPhone|iPod|Macintosh/i.test(navigator.userAgent || "");
+        if (isApple) {
           downloadIcs();
+          return;
+        }
+        const win = window.open(googleUrl, "_blank", "noopener,noreferrer");
+        if (!win) {
+          const a = document.createElement("a");
+          a.href = googleUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
         }
       });
     }
