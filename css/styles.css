@@ -655,23 +655,23 @@ button {
 }
 
 /* ==========================================================================
-   2. Save the Date — Scratchable Emerald Arch
+   2. Save the Date — Scratchable Rectangular Emerald Card
    ========================================================================== */
 
 .diya-arch-card {
   position: relative;
-  max-width: 390px;
+  max-width: 440px;
   margin: 0 auto 1.75rem;
-  padding: 0.85rem;
-  border-radius: 210px 210px 22px 22px;
-  background: linear-gradient(165deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  padding: 0.9rem;
+  border-radius: 22px;
+  background: linear-gradient(155deg, var(--emerald) 0%, var(--emerald-dark) 100%);
   box-shadow: var(--shadow-card);
   overflow: visible;
 }
 
 .diya-arch-card__surface {
   position: relative;
-  border-radius: 202px 202px 16px 16px;
+  border-radius: 16px;
   overflow: hidden;
   user-select: none;
   touch-action: none;
@@ -679,79 +679,66 @@ button {
 
 .diya-arch-card__inner {
   position: relative;
-  padding: 2.75rem 1.4rem 1.9rem;
-  border-radius: 202px 202px 16px 16px;
+  padding: 2.2rem 1.4rem;
+  border-radius: 16px;
   border: 1.5px solid rgba(201, 166, 91, 0.72);
   text-align: center;
   color: #f9fbf8;
+}
+
+.card-floral {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #f3dfaa, #c9a65b 65%, transparent 75%);
+  opacity: 0.78;
+}
+
+.card-floral--tl { top: 10px; left: 10px; }
+.card-floral--tr { top: 10px; right: 10px; }
+.card-floral--bl { bottom: 10px; left: 10px; }
+.card-floral--br { bottom: 10px; right: 10px; }
+
+.save-date-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.7rem;
 }
 
 .diya-arch-card__eyebrow {
   color: var(--gold-light);
 }
 
-.diya-arch-card__day {
+.diya-arch-card__heading {
   margin: 0;
-  font-size: 0.82rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 5.5vw, 2.3rem);
   font-weight: 600;
-  letter-spacing: 0.26em;
-  color: var(--gold-light);
+  color: #fffdf9;
+  line-height: 1.18;
 }
 
 .diya-arch-card__date {
-  margin: 0.35rem 0 0;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--gold-light);
 }
 
 .diya-arch-card__detail {
-  margin: 0;
-  font-size: 0.92rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
   font-weight: 500;
-  color: #ffffff;
+  letter-spacing: 0.14em;
+  color: rgba(249, 251, 248, 0.92);
 }
 
 .diya-arch-card__venue {
-  margin: 0.25rem 0 1.2rem;
+  margin: 0.3rem 0 0;
   font-size: 0.82rem;
-  color: rgba(249, 251, 248, 0.82);
-}
-
-.diya-emblem {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 0.5rem;
-}
-
-.diya-glow {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 224, 130, 0.55) 0%, rgba(255, 180, 60, 0) 70%);
-  pointer-events: none;
-}
-
-.diya-flame {
-  width: 15px;
-  height: 22px;
-  margin-bottom: -6px;
-  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 65%, #fff9d6 0%, #ffc845 55%, #e67217 100%);
-  box-shadow: 0 0 14px rgba(255, 200, 69, 0.8);
-  animation: flameFlicker 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes flameFlicker {
-  from { transform: scale(1) rotate(-2deg); }
-  to { transform: scale(1.06, 1.12) rotate(2deg); }
+  color: rgba(249, 251, 248, 0.78);
 }
 
 .scratch-canvas {
@@ -760,7 +747,7 @@ button {
   z-index: 3;
   width: 100%;
   height: 100%;
-  border-radius: 202px 202px 16px 16px;
+  border-radius: 16px;
   cursor: crosshair;
   touch-action: none;
   transition: opacity 0.45s ease;
@@ -1077,79 +1064,7 @@ button {
 }
 
 /* ==========================================================================
-   5. Wedding Celebration (Deep Emerald Card)
-   ========================================================================== */
-
-.reception-card {
-  padding: 1rem;
-  border-radius: 22px;
-  background: linear-gradient(155deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-  color: #f9fbf8;
-  box-shadow: var(--shadow-card);
-}
-
-.reception-card__inner {
-  position: relative;
-  padding: 2.3rem 1.4rem;
-  border: 1.5px solid rgba(201, 166, 91, 0.72);
-  border-radius: 16px;
-  text-align: center;
-}
-
-.card-floral {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #f3dfaa, #c9a65b 65%, transparent 75%);
-  opacity: 0.75;
-}
-
-.card-floral--tl { top: 10px; left: 10px; }
-.card-floral--tr { top: 10px; right: 10px; }
-.card-floral--bl { bottom: 10px; left: 10px; }
-.card-floral--br { bottom: 10px; right: 10px; }
-
-.reception-card__icon {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.75rem;
-}
-
-.reception-card__eyebrow {
-  color: var(--gold-light);
-}
-
-.reception-card__title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 5.5vw, 2.4rem);
-  font-weight: 600;
-  color: #fffdf9;
-}
-
-.reception-card__date {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  color: var(--gold-light);
-}
-
-.reception-card__time {
-  margin: 0.3rem 0 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: rgba(249, 251, 248, 0.92);
-}
-
-.reception-card__venue {
-  margin: 0.25rem 0 0;
-  font-size: 0.84rem;
-  color: rgba(249, 251, 248, 0.78);
-}
-
-/* ==========================================================================
-   6. Location
+   4. Location
    ========================================================================== */
 
 .location-card {

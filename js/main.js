@@ -35,7 +35,6 @@
     const parents = cfg.parents || {};
     const wedding = cfg.wedding || {};
     const venue = cfg.venue || {};
-    const reception = cfg.reception || {};
     const closing = cfg.closing || {};
 
     const brideName = couple.bride || "Swati";
@@ -51,19 +50,12 @@
     setText("heroInviteLine", parents.inviteLine || "");
     setText("heroInvocation", couple.invocation || "");
 
-    const dateParts = String(wedding.displayDate || "SUNDAY, 25 JANUARY 2027").split(",");
-    const dayStr = wedding.displayDay || (dateParts.length > 1 ? dateParts[0].trim() : "SUNDAY");
-    const dateStr = dateParts.length > 1 ? dateParts.slice(1).join(",").trim() : dateParts[0].trim();
-    setText("stdDay", dayStr);
-    setText("stdDate", dateStr);
-    setText("stdTime", wedding.displayTime ? `Wedding at ${wedding.displayTime}` : "Wedding at Evening");
-    setText("stdVenue", `${venue.name || ""}, ${venue.city || ""}`.replace(/^,\s*|,\s*$/g, ""));
-
-    setText("receptionTitle", reception.title || "Wedding Celebration");
-    setText("receptionSubtitle", reception.subtitle || "");
-    setText("receptionDate", reception.date || "");
-    setText("receptionTime", reception.time || "");
-    setText("receptionVenue", reception.venue || "");
+    setText("stdEyebrow", wedding.eyebrow || "ONE SACRED BOND, SEVEN PROMISES");
+    setText("stdTitle", wedding.title || "Wedding Celebration");
+    setText("stdDay", wedding.displayDay || "SUNDAY");
+    setText("stdDate", wedding.displayDate || "SUNDAY, 25 JANUARY 2027");
+    setText("stdTime", wedding.displayTime || "EVENING");
+    setText("stdVenue", venue.fullAddress || `${venue.name || ""}, ${venue.city || ""}`);
 
     setText("locationVenueName", venue.name || "");
     setText("locationAddress", venue.fullAddress || "");

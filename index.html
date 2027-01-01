@@ -185,30 +185,26 @@
 
         <div class="diya-arch-card__surface">
           <div class="diya-arch-card__inner">
-            <p class="eyebrow diya-arch-card__eyebrow">THE AUSPICIOUS DAY</p>
-            <p id="stdDay" class="diya-arch-card__day">SUNDAY</p>
-            <h3 id="stdDate" class="diya-arch-card__date">25 January 2027</h3>
-            <div class="gold-divider gold-divider--light" aria-hidden="true"></div>
-            <p id="stdTime" class="diya-arch-card__detail">Wedding &middot; Evening</p>
-            <p id="stdVenue" class="diya-arch-card__venue">Eden Garden and Resorts, Jaipur</p>
+            <span class="card-floral card-floral--tl" aria-hidden="true"></span>
+            <span class="card-floral card-floral--tr" aria-hidden="true"></span>
+            <span class="card-floral card-floral--bl" aria-hidden="true"></span>
+            <span class="card-floral card-floral--br" aria-hidden="true"></span>
 
-            <!-- Glowing Brass Diya Emblem -->
-            <div class="diya-emblem" aria-hidden="true">
-              <span class="diya-glow"></span>
-              <span id="diyaFlame" class="diya-flame"></span>
-              <svg class="diya-brass-svg" viewBox="0 0 100 56" width="76" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="brassGrad" x1="0" y1="0" x2="100" y2="56" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f3dfaa" />
-                    <stop offset="50%" stop-color="#c9a65b" />
-                    <stop offset="100%" stop-color="#8b6926" />
-                  </linearGradient>
-                </defs>
-                <path d="M12 22 C18 42, 34 46, 50 46 C66 46, 82 42, 88 22 C74 27, 26 27, 12 22 Z" fill="url(#brassGrad)" stroke="#f3dfaa" stroke-width="1.2" />
-                <ellipse cx="50" cy="22" rx="38" ry="6" fill="#3a2511" stroke="#c9a65b" stroke-width="1.2" />
-                <path d="M36 46 L32 53 H68 L64 46 Z" fill="url(#brassGrad)" />
+            <div class="save-date-icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="32" stroke="#c9a65b" stroke-width="1.2" stroke-dasharray="3 3" />
+                <path d="M28 50 C28 32, 52 32, 52 50" stroke="#f3dfaa" stroke-width="1.6" />
+                <path d="M24 50 H56" stroke="#f3dfaa" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M40 22 L43 29 L50 30 L44 35 L46 42 L40 38 L34 42 L36 35 L30 30 L37 29 Z" fill="#f3dfaa" fill-opacity="0.28" stroke="#f3dfaa" stroke-width="1.2" />
               </svg>
             </div>
+
+            <p class="eyebrow diya-arch-card__eyebrow">ONE SACRED BOND, SEVEN PROMISES</p>
+            <h3 class="diya-arch-card__heading">Wedding Celebration</h3>
+            <div class="gold-divider gold-divider--light" aria-hidden="true"></div>
+            <p id="stdDate" class="diya-arch-card__date">SUNDAY, 25 JANUARY 2027</p>
+            <p id="stdTime" class="diya-arch-card__detail">EVENING</p>
+            <p id="stdVenue" class="diya-arch-card__venue">Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur</p>
           </div>
 
           <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch off foil to reveal the wedding date"></canvas>
@@ -275,36 +271,7 @@
       <div id="festivitiesDots" class="carousel__dots" role="tablist" aria-label="Festivities pagination"></div>
     </section>
 
-    <!-- 4. WEDDING CELEBRATION -->
-    <section id="reception" class="section reception" aria-labelledby="receptionHeading">
-      <div class="reception-card">
-        <div class="reception-card__inner">
-          <span class="card-floral card-floral--tl" aria-hidden="true"></span>
-          <span class="card-floral card-floral--tr" aria-hidden="true"></span>
-          <span class="card-floral card-floral--bl" aria-hidden="true"></span>
-          <span class="card-floral card-floral--br" aria-hidden="true"></span>
-
-          <div class="reception-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 80 80" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="40" cy="40" r="32" stroke="#c9a65b" stroke-width="1.2" stroke-dasharray="3 3" />
-              <path d="M28 50 C28 32, 52 32, 52 50" stroke="#f3dfaa" stroke-width="1.6" />
-              <path d="M24 50 H56" stroke="#f3dfaa" stroke-width="1.6" stroke-linecap="round" />
-              <path d="M40 22 L43 29 L50 30 L44 35 L46 42 L40 38 L34 42 L36 35 L30 30 L37 29 Z" fill="#f3dfaa" fill-opacity="0.28" stroke="#f3dfaa" stroke-width="1.2" />
-            </svg>
-          </div>
-
-          <p class="eyebrow reception-card__eyebrow">ONE SACRED BOND, SEVEN PROMISES</p>
-          <h2 id="receptionHeading" class="reception-card__title">Wedding Celebration</h2>
-          <div class="gold-divider gold-divider--light" aria-hidden="true"></div>
-
-          <p id="receptionDate" class="reception-card__date">Sunday, 25 January 2027</p>
-          <p id="receptionTime" class="reception-card__time">Evening Onwards</p>
-          <p id="receptionVenue" class="reception-card__venue">Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. LOCATION -->
+    <!-- 4. LOCATION -->
     <section id="location" class="section location" aria-labelledby="locationHeading">
       <div class="section__header">
         <p class="eyebrow">THE VENUE</p>

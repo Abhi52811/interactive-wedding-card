@@ -28,6 +28,8 @@ window.WEDDING_CONFIG = {
     // ISO 8601 timestamp used for the live countdown and .ics calendar export
     isoDate: "2027-01-25T19:00:00+05:30",
     durationHours: 5,
+    eyebrow: "ONE SACRED BOND, SEVEN PROMISES",
+    title: "Wedding Celebration",
     displayDay: "SUNDAY",
     displayDate: "SUNDAY, 25 JANUARY 2027",
     shortDate: "24–25 · 01 · 2027",
@@ -100,14 +102,6 @@ window.WEDDING_CONFIG = {
         "One sacred bond, seven promises, countless moments of togetherness."
     }
   ],
-
-  reception: {
-    title: "Wedding Celebration",
-    subtitle: "One sacred bond, seven promises, countless moments of togetherness.",
-    date: "SUNDAY, 25 JANUARY 2027",
-    time: "EVENING",
-    venue: "Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur"
-  },
 
   closing: {
     hostNames: "Agarwal & Singhal Families",
