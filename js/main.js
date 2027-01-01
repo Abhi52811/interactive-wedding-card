@@ -581,7 +581,7 @@
     return svgs[type] || svgs.pheras;
   }
 
-  function createCarousel({ trackId, dotsId, prevId, nextId, cardClass, items, renderCard }) {
+  function createCarousel({ trackId, dotsId, prevId, nextId, cardClass, getCardClass, items, renderCard }) {
     const track = $(trackId);
     const dotsWrap = $(dotsId);
     if (!track || !items || !items.length) return;
@@ -593,7 +593,7 @@
 
     const cards = items.map((item, idx) => {
       const card = document.createElement("article");
-      card.className = cardClass;
+      card.className = getCardClass ? getCardClass(item) : cardClass;
       card.setAttribute("tabindex", "0");
       card.innerHTML = renderCard(item, idx);
       card.addEventListener("click", () => {
@@ -682,16 +682,16 @@
       prevId: "festivitiesPrev",
       nextId: "festivitiesNext",
       cardClass: "festivity-card",
+      getCardClass: (ev) => (ev.video ? "festivity-card festivity-card--video" : "festivity-card"),
       items: cfg.festivities || [],
-      renderCard: (ev) => `
+      renderCard: (ev) =>
+        ev.video
+          ? `<video class="festivity-card__video" src="${escapeHtml(
+              ev.video
+            )}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`
+          : `
         <div class="festivity-card__scene">
-          ${
-            ev.video
-              ? `<video class="festivity-card__video" src="${escapeHtml(
-                  ev.video
-                )}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`
-              : getFestivitySvg(ev.svgType)
-          }
+          ${getFestivitySvg(ev.svgType)}
           <span class="festivity-card__icon" aria-hidden="true">${escapeHtml(ev.icon || "✨")}</span>
         </div>
         <div class="festivity-card__body">
