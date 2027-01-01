@@ -635,6 +635,16 @@
         }
       });
       dots.forEach((d, idx) => d.classList.toggle("is-active", idx === active));
+      cards.forEach((card) => {
+        const vid = card.querySelector("video.festivity-card__video");
+        if (vid) {
+          vid.muted = true;
+          vid.defaultMuted = true;
+          vid.playsInline = true;
+          vid.loop = true;
+          if (vid.paused) vid.play().catch(() => {});
+        }
+      });
     }
 
     function goTo(idx) {
@@ -675,7 +685,13 @@
       items: cfg.festivities || [],
       renderCard: (ev) => `
         <div class="festivity-card__scene">
-          ${getFestivitySvg(ev.svgType)}
+          ${
+            ev.video
+              ? `<video class="festivity-card__video" src="${escapeHtml(
+                  ev.video
+                )}" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>`
+              : getFestivitySvg(ev.svgType)
+          }
           <span class="festivity-card__icon" aria-hidden="true">${escapeHtml(ev.icon || "✨")}</span>
         </div>
         <div class="festivity-card__body">
