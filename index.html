@@ -20,42 +20,47 @@
     </div>
   </div>
 
-  <!-- 1. Royal Emerald Wax-Sealed Pleated Envelope Opener -->
+  <!-- 1. Royal Emerald Compact 3D Wax-Sealed Envelope Opener -->
   <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
-    <div class="envelope-stage">
-      <!-- 4 Diagonal Pleated Ivory-Sage Silk Flaps -->
-      <div class="envelope-flap envelope-flap--left" aria-hidden="true"></div>
-      <div class="envelope-flap envelope-flap--right" aria-hidden="true"></div>
-      <div class="envelope-flap envelope-flap--bottom" aria-hidden="true"></div>
-      <div class="envelope-flap envelope-flap--top" aria-hidden="true"></div>
+    <div class="envelope-scene">
+      <div class="envelope-3d">
+        <div class="envelope-3d__back" aria-hidden="true"></div>
 
-      <!-- Parting Silk Ribbon / Veil Layers -->
-      <div class="envelope-veil envelope-veil--left" aria-hidden="true"></div>
-      <div class="envelope-veil envelope-veil--right" aria-hidden="true"></div>
-      <div class="envelope-ribbon-v" aria-hidden="true"></div>
-      <div class="envelope-bow" aria-hidden="true">
-        <span class="envelope-bow__loop envelope-bow__loop--left"></span>
-        <span class="envelope-bow__loop envelope-bow__loop--right"></span>
-        <span class="envelope-bow__knot"></span>
-      </div>
+        <!-- Inner Invitation Card that slides up -->
+        <div class="envelope-3d__card letter-peek">
+          <div class="letter-peek__inner">
+            <svg class="letter-peek__ganesh" viewBox="0 0 64 64" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" stroke="#c9a65b" stroke-width="1.2" stroke-dasharray="3 3" />
+              <path d="M25 20 C28 14, 36 14, 39 20 Z" stroke="#c9a65b" stroke-width="1.3" fill="#c9a65b" fill-opacity="0.16" />
+              <path d="M23 24 C17 23, 15 33, 21 36" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M41 24 C47 23, 49 33, 43 36" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M24 27 C24 20, 40 20, 40 27 C40 32, 35 34, 33 37 C31 40, 32 44, 35 45 C38 46, 40 43, 38 41" stroke="#c9a65b" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M20 50 Q32 55 44 50" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+            <p class="letter-peek__eyebrow">SHUBH VIVAAH</p>
+            <p id="bookCoverCouple" class="letter-peek__couple">Swati &amp; Parag</p>
+          </div>
+        </div>
 
-      <!-- Center Tactile 3D Wax Seal Trigger -->
-      <div class="envelope-center">
-        <p class="envelope-eyebrow">SHUBH VIVAAH</p>
-        <p id="bookCoverCouple" class="envelope-couple">Swati &amp; Parag</p>
+        <!-- Front Pocket Folds -->
+        <div class="envelope-3d__pocket" aria-hidden="true"></div>
 
+        <!-- Top 3D Hinge Flap -->
+        <div class="envelope-3d__flap" aria-hidden="true"></div>
+
+        <!-- Center Tactile 3D Wax Seal -->
         <button id="waxSealTrigger" class="wax-seal" type="button" aria-label="Tap wax seal to open the wedding invitation">
           <span class="wax-seal__rim" aria-hidden="true"></span>
           <span class="wax-seal__core">
             <span id="sealMonogram" class="wax-seal__monogram">S &amp; P</span>
           </span>
         </button>
-
-        <p class="envelope-cta">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>TAP SEAL TO OPEN</span>
-        </p>
       </div>
+
+      <p class="envelope-cta">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>TAP SEAL TO OPEN</span>
+      </p>
     </div>
   </div>
 
