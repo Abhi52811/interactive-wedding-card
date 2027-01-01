@@ -311,8 +311,8 @@
   function spawnBurst(anchor) {
     if (!anchor) return;
     anchor.innerHTML = "";
-    const petalColors = ["#f4a6b8", "#e87a90", "#fbfcf9"];
-    const foilColors = ["#e8c97b", "#d4af37", "#1d6b4e", "#fbfcf9"];
+    const petalColors = ["#f4a6b8", "#e87a90", "#fcfaf3"];
+    const foilColors = ["#e8c97b", "#d4af37", "#6e1f2f", "#fcfaf3"];
     const total = 48;
 
     for (let i = 0; i < total; i++) {
@@ -398,11 +398,11 @@
         ctx.stroke();
       }
 
-      ctx.strokeStyle = "rgba(20, 77, 56, 0.25)";
+      ctx.strokeStyle = "rgba(110, 31, 47, 0.25)";
       ctx.lineWidth = 1.5;
       ctx.strokeRect(14, 14, w - 28, h - 28);
 
-      ctx.fillStyle = "rgba(15, 58, 42, 0.72)";
+      ctx.fillStyle = "rgba(82, 21, 34, 0.78)";
       ctx.font = "600 11px Montserrat, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -574,9 +574,9 @@
   function getFestivitySvg(type) {
     const svgs = {
       haldi: `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="30" fill="#f7e2a8" stroke="#c9a65b" stroke-width="1.5"/><path d="M36 52 Q60 72 84 52 Z" fill="#e4a828"/><circle cx="60" cy="34" r="10" fill="#f4b942"/><circle cx="48" cy="40" r="5" fill="#d97706" opacity="0.7"/><circle cx="72" cy="40" r="5" fill="#d97706" opacity="0.7"/></svg>`,
-      sangeet: `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="16" width="72" height="58" rx="12" fill="#0f3a2a"/><circle cx="42" cy="32" r="2" fill="#f3dfaa"/><circle cx="78" cy="28" r="2.5" fill="#f3dfaa"/><circle cx="60" cy="24" r="1.8" fill="#fff"/><path d="M48 56 V36 L70 32 V52" fill="none" stroke="#c9a65b" stroke-width="2.2" stroke-linecap="round"/><circle cx="44" cy="57" r="5" fill="#c9a65b"/><circle cx="66" cy="53" r="5" fill="#c9a65b"/></svg>`,
-      baraat: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M25 66 Q60 22 95 66" fill="none" stroke="#c9a65b" stroke-width="2.5"/><path d="M38 56 L52 44 L60 50 L72 38 L84 56 Z" fill="#d7e2d9" stroke="#144d38" stroke-width="1.6"/><circle cx="60" cy="28" r="7" fill="#144d38"/><path d="M56 28 L64 28 M60 24 L60 32" stroke="#f4f7f3" stroke-width="1.5"/></svg>`,
-      pheras: `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="66" rx="26" ry="7" fill="#c9a65b" opacity="0.35"/><path d="M60 22 C70 36 74 48 60 64 C46 48 50 36 60 22 Z" fill="#d97706"/><path d="M60 34 C66 43 67 52 60 62 C53 52 54 43 60 34 Z" fill="#fbbf24"/><path d="M42 66 L78 66" stroke="#144d38" stroke-width="3" stroke-linecap="round"/></svg>`
+      sangeet: `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="24" y="16" width="72" height="58" rx="12" fill="#521522"/><circle cx="42" cy="32" r="2" fill="#f3dfaa"/><circle cx="78" cy="28" r="2.5" fill="#f3dfaa"/><circle cx="60" cy="24" r="1.8" fill="#fff"/><path d="M48 56 V36 L70 32 V52" fill="none" stroke="#c9a65b" stroke-width="2.2" stroke-linecap="round"/><circle cx="44" cy="57" r="5" fill="#c9a65b"/><circle cx="66" cy="53" r="5" fill="#c9a65b"/></svg>`,
+      baraat: `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M25 66 Q60 22 95 66" fill="none" stroke="#c9a65b" stroke-width="2.5"/><path d="M38 56 L52 44 L60 50 L72 38 L84 56 Z" fill="#f2ecda" stroke="#6e1f2f" stroke-width="1.6"/><circle cx="60" cy="28" r="7" fill="#6e1f2f"/><path d="M56 28 L64 28 M60 24 L60 32" stroke="#f9f7ea" stroke-width="1.5"/></svg>`,
+      pheras: `<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="66" rx="26" ry="7" fill="#c9a65b" opacity="0.35"/><path d="M60 22 C70 36 74 48 60 64 C46 48 50 36 60 22 Z" fill="#d97706"/><path d="M60 34 C66 43 67 52 60 62 C53 52 54 43 60 34 Z" fill="#fbbf24"/><path d="M42 66 L78 66" stroke="#6e1f2f" stroke-width="3" stroke-linecap="round"/></svg>`
     };
     return svgs[type] || svgs.pheras;
   }
