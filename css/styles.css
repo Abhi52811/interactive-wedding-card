@@ -1275,11 +1275,11 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero__scroll-cue,
+  .envelope-cta,
+  .music-btn__bars span,
+  .map-route,
+  .map-pin-pulse {
+    animation: none !important;
   }
 }

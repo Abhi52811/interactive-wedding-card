@@ -261,7 +261,7 @@
       window.setTimeout(() => {
         if (overlay) overlay.classList.add("is-hidden");
         revealHeroNames();
-      }, prefersReducedMotion ? 0 : 1600);
+      }, 1600);
     }
 
     const tapTarget = sealTrigger || overlay;
