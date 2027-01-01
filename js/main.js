@@ -309,7 +309,7 @@
    * 6. 48-Piece CSS-Only Confetti & Petal Burst (Gold, Emerald, Ivory, Rose)
    * ------------------------------------------------------------------ */
   function spawnBurst(anchor) {
-    if (!anchor || prefersReducedMotion) return;
+    if (!anchor) return;
     anchor.innerHTML = "";
     const petalColors = ["#f4a6b8", "#e87a90", "#fbfcf9"];
     const foilColors = ["#e8c97b", "#d4af37", "#1d6b4e", "#fbfcf9"];
@@ -444,7 +444,7 @@
         sampled++;
         if (data[i] < 64) cleared++;
       }
-      if (sampled > 0 && cleared / sampled >= 0.45) {
+      if (sampled > 0 && cleared / sampled >= 0.25) {
         isRevealed = true;
         canvas.classList.add("is-revealed");
         card.classList.add("is-revealed", "is-lit");
