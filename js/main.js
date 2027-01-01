@@ -38,12 +38,30 @@
     const reception = cfg.reception || {};
     const rsvp = cfg.rsvp || {};
 
-    setText("bookCoverCouple", `${couple.groom || "Aarav"} & ${couple.bride || "Ananya"}`);
-    setText("heroCoupleGroom", couple.groom || "Aarav");
-    setText("heroCoupleBride", couple.bride || "Ananya");
-    setText("heroGroomParents", parents.groomParents || "");
-    setText("heroBrideParents", parents.brideParents || "");
+    const brideName = couple.bride || "Swati";
+    const groomName = couple.groom || "Parag";
+    document.title = `${couple.title || "Shubh Vivaah"} — ${brideName} & ${groomName}`;
+
+    setText("bookCoverCouple", `${brideName} & ${groomName}`);
+    setText("heroCoupleGroom", brideName);
+    setText("heroCoupleBride", groomName);
+    setText("heroGroomParents", parents.brideParents || "");
+    setText("heroBrideParents", parents.groomParents || "");
     setText("heroInviteLine", parents.inviteLine || "");
+    setText("heroInvocation", couple.invocation || "");
+
+    const heroBackdrop = $("heroBackdrop");
+    if (heroBackdrop && couple.heroImage) {
+      let heroImg = heroBackdrop.querySelector("img.hero__photo");
+      if (!heroImg) {
+        heroBackdrop.innerHTML = `<img class="hero__photo" src="${escapeHtml(
+          couple.heroImage
+        )}" alt="${escapeHtml(brideName)} &amp; ${escapeHtml(groomName)}" loading="eager" />`;
+      } else {
+        heroImg.src = couple.heroImage;
+        heroImg.alt = `${brideName} & ${groomName}`;
+      }
+    }
 
     const dateParts = String(wedding.displayDate || "FRIDAY, 12 FEBRUARY 2027").split(",");
     const dayStr = wedding.displayDay || (dateParts.length > 1 ? dateParts[0].trim() : "FRIDAY");
@@ -53,10 +71,12 @@
     setText("stdTime", wedding.displayTime || "");
     setText("stdVenue", `${venue.name || ""}, ${venue.city || ""}`.replace(/^,\s*|,\s*$/g, ""));
 
+    setText("receptionTitle", reception.title || "Wedding Celebration");
+    setText("receptionSubtitle", reception.subtitle || "");
     setText("receptionDate", reception.date || "");
     setText("receptionTime", reception.time || "");
     setText("receptionVenue", reception.venue || "");
-    setText("receptionDressCode", `DRESS CODE: ${reception.dressCode || "BLACK TIE & SAREES"}`);
+    setText("receptionDressCode", `DRESS CODE: ${reception.dressCode || "ROYAL TRADITIONAL"}`);
 
     setText("locationVenueName", venue.name || "");
     setText("locationAddress", venue.fullAddress || "");
@@ -68,6 +88,7 @@
     });
 
     setText("closingFamilyNames", rsvp.hostNames || "");
+    setText("closingText", rsvp.closingText || "");
   }
 
   /* ------------------------------------------------------------------
@@ -660,7 +681,15 @@
       cardClass: "story-card",
       items: cfg.story || [],
       renderCard: (st) => `
-        <div class="story-card__media">${getStorySvg(st.sceneType)}</div>
+        <div class="story-card__media">
+          ${
+            st.image
+              ? `<img class="story-card__img" src="${escapeHtml(st.image)}" alt="${escapeHtml(
+                  st.title || st.caption || "Wedding moment"
+                )}" loading="lazy" />`
+              : getStorySvg(st.sceneType)
+          }
+        </div>
         <div class="story-card__caption-pill">
           <span class="story-card__year">${escapeHtml(st.year || "")} · ${escapeHtml(st.location || "")}</span>
           <p class="story-card__caption">${escapeHtml(st.title || "")} — ${escapeHtml(st.caption || "")}</p>

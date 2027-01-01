@@ -2,161 +2,176 @@
  * Central Wedding Invitation Configuration
  * --------------------------------------
  * Edit this single file to customize all names, dates, venues, events,
- * story milestones, reception details, RSVP contacts, and background audio.
+ * story milestones, reception/celebration details, RSVP contacts, and audio.
  */
 window.WEDDING_CONFIG = {
   couple: {
-    groom: "Aarav",
-    bride: "Ananya",
+    bride: "Swati",
+    groom: "Parag",
+    monogram: "S & P",
     title: "SHUBH VIVAAH",
     subtitle: "A WEDDING INVITATION",
-    hashtag: "#AaravWedsAnanya"
+    hashtag: "#SwatiWedsParag",
+    heroImage: "assets/images/hero.jpg",
+    invocation:
+      "श्री गणेशाय नमः | वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"
   },
 
   parents: {
-    groomParents: "Mr. Vikram & Mrs. Meera Sharma",
-    brideParents: "Mr. Rajesh & Mrs. Priya Kapoor",
+    brideParents: "D/o Late Smt. Rajni Gupta & Shri Madan Mohan Agarwal",
+    groomParents: "S/o Smt. Kusum Lata & Shri Sanjay Ji Singhal",
     togetherLine: "TOGETHER WITH THEIR FAMILIES",
     inviteLine:
-      "Request the honour of your presence and blessings at the auspicious wedding celebrations of their beloved children"
+      "With the blessings of the Almighty and under the guidance of our elders, we invite you to celebrate the wedding of"
   },
 
   wedding: {
     // ISO 8601 timestamp used for the live countdown and .ics calendar export
-    isoDate: "2027-02-12T19:00:00+05:30",
+    isoDate: "2027-01-25T19:00:00+05:30",
     durationHours: 5,
-    displayDate: "FRIDAY, 12 FEBRUARY 2027",
-    shortDate: "12 · 02 · 2027",
-    displayTime: "7:00 PM ONWARDS"
+    displayDay: "SUNDAY",
+    displayDate: "SUNDAY, 25 JANUARY 2027",
+    shortDate: "24–25 · 01 · 2027",
+    displayTime: "EVENING"
   },
 
   venue: {
-    name: "The Raj Vilas Palace",
+    name: "Eden Garden and Resorts",
     city: "Jaipur, Rajasthan",
-    fullAddress: "The Raj Vilas Palace, Goner Road, Babaji Ka Modh, Jaipur, Rajasthan 302031",
-    mapsUrl: "https://maps.google.com/?q=The+Oberoi+Rajvilas+Jaipur"
+    fullAddress:
+      "Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur, Rajasthan",
+    mapsUrl:
+      "https://maps.google.com/?q=Eden+Garden+and+Resorts+Kesar+Circle+Muhana+Mandi+Road+Jaipur+Rajasthan"
   },
 
   festivities: [
     {
       id: "haldi",
-      name: "Haldi Ceremony",
+      name: "Haldi",
       subtitle: "SUNSHINE & TURMERIC",
       svgType: "haldi",
       icon: "🌼",
-      day: "Thursday, 11 Feb 2027",
-      time: "10:30 AM",
-      venue: "Surya Courtyard, Raj Vilas",
-      dressCode: "Marigold Yellow",
-      swatchHex: "#e4a828",
-      description: "Morning rituals with sacred turmeric, marigold showers, and folk melodies."
-    },
-    {
-      id: "mehendi",
-      name: "Mehendi & High Tea",
-      subtitle: "HENNA & HERITAGE",
-      svgType: "mehendi",
-      icon: "🌿",
-      day: "Thursday, 11 Feb 2027",
-      time: "3:30 PM",
-      venue: "Bagh Lawns, Raj Vilas",
-      dressCode: "Emerald & Sage",
-      swatchHex: "#2e6b4e",
-      description: "Intricate henna artistry, chaat bazaar, and acoustic sitar by the gardens."
+      day: "24th January 2027",
+      time: "11:00 AM onwards",
+      venue: "Eden Garden and Resorts, Jaipur",
+      dressCode: "Yellow & Pink",
+      swatchHex: "#f4c430",
+      description: "Haldi on Our Hands, Happiness in Our Hearts!"
     },
     {
       id: "sangeet",
-      name: "Sangeet Night",
-      subtitle: "MUSIC, DANCE & STARLIGHT",
+      name: "Mahila Sangeet",
+      subtitle: "MUSIC, DANCE & MELODIES",
       svgType: "sangeet",
       icon: "✨",
-      day: "Thursday, 11 Feb 2027",
-      time: "7:30 PM",
-      venue: "Sheesh Mahal Pavilion",
-      dressCode: "Midnight Shimmer",
-      swatchHex: "#2b2548",
-      description: "An evening of family performances, Sufi fusion, and dancing under the stars."
+      day: "24th January 2027",
+      time: "6:00 PM onwards",
+      venue: "Eden Garden and Resorts, Jaipur",
+      dressCode: "Festive Glam",
+      swatchHex: "#7b1e2e",
+      description:
+        "An evening of music, dance and melodies celebrating two hearts becoming one."
     },
     {
-      id: "baraat",
-      name: "Baraat & Milni",
-      subtitle: "THE ROYAL PROCESSION",
+      id: "bhaat",
+      name: "Bhaat",
+      subtitle: "SACRED FAMILY TRADITION",
       svgType: "baraat",
-      icon: "🎺",
-      day: "Friday, 12 Feb 2027",
-      time: "5:00 PM",
-      venue: "Hathi Pol Gate, Raj Vilas",
-      dressCode: "Ivory & Pastels",
-      swatchHex: "#e8d8c8",
-      description: "Dhol beats, vintage procession, and the joyous welcoming of the groom's family."
+      icon: "🪷",
+      day: "25th January 2027",
+      time: "11:00 AM onwards",
+      venue: "Eden Garden and Resorts, Jaipur",
+      dressCode: "Traditional Ethnic",
+      swatchHex: "#c3a05c",
+      description:
+        "A cherished family ritual of love, blessings, and warm traditions."
     },
     {
-      id: "pheras",
-      name: "Varmala & Pheras",
-      subtitle: "SEVEN SACRED VOWS",
+      id: "wedding",
+      name: "Wedding",
+      subtitle: "SEVEN SACRED PROMISES",
       svgType: "pheras",
       icon: "🔥",
-      day: "Friday, 12 Feb 2027",
-      time: "7:00 PM",
-      venue: "Lotus Mandap, Raj Vilas",
-      dressCode: "Crimson & Gold",
-      swatchHex: "#7b1e2e",
-      description: "Sacred Vedic vows around the ceremonial fire as two souls unite."
+      day: "25th January 2027",
+      time: "Evening",
+      venue: "Eden Garden and Resorts, Jaipur",
+      dressCode: "Royal Traditional",
+      swatchHex: "#6e1f2f",
+      description:
+        "One sacred bond, seven promises, countless moments of togetherness."
     }
   ],
 
   story: [
     {
-      id: "meet",
-      year: "2022",
-      title: "First Glance in Mumbai",
+      id: "story-1",
+      year: "24 Jan 2027",
+      title: "Haldi & Sangeet",
+      image: "assets/images/story-1.jpg",
       sceneType: "first-meet",
-      location: "Kala Ghoda, Mumbai",
-      caption: "An architecture gallery opening, one shared umbrella, and a conversation that outlasted the rain."
+      location: "Jaipur",
+      caption: "Haldi on Our Hands, Happiness in Our Hearts!"
     },
     {
-      id: "coffee",
-      year: "2023",
-      title: "Sunday Filter Coffee",
+      id: "story-2",
+      year: "24–25 Jan 2027",
+      title: "Sangeet & Wedding",
+      image: "assets/images/story-2.jpg",
       sceneType: "coffee-rain",
-      location: "Bandra, Mumbai",
-      caption: "Countless monsoon mornings turned into our favorite weekend ritual."
+      location: "Jaipur",
+      caption:
+        "An evening of music, dance and melodies celebrating two hearts becoming one."
     },
     {
-      id: "jaipur",
-      year: "2025",
-      title: "Under Jaipur Skies",
+      id: "gallery-1",
+      year: "24–25 Jan 2027",
+      title: "Joyful Celebrations",
+      image: "assets/images/gallery-1.jpg",
       sceneType: "jaipur-trip",
-      location: "Amer & Nahargarh, Jaipur",
-      caption: "Watching sunset paint the sandstone forts gold—where we fell in love with the Pink City."
+      location: "Jaipur",
+      caption: "Two hearts, one rhythm, and a lifetime of togetherness."
     },
     {
-      id: "proposal",
-      year: "2026",
-      title: "She Said Yes",
+      id: "gallery-2",
+      year: "24 Jan 2027",
+      title: "Eden Garden & Resorts",
+      image: "assets/images/gallery-2.jpg",
+      sceneType: "jaipur-trip",
+      location: "Kesar Circle, Jaipur",
+      caption:
+        "Surrounded by family blessings, music, and marigold blooms."
+    },
+    {
+      id: "gallery-3",
+      year: "25 Jan 2027",
+      title: "The Wedding",
+      image: "assets/images/gallery-3.jpg",
       sceneType: "proposal",
-      location: "Pichola Lake, Udaipur",
-      caption: "Surrounded by candlelit diyas and quiet waters, forever officially began."
+      location: "Eden Garden & Resorts",
+      caption:
+        "One sacred bond, seven promises, countless moments of togetherness."
     }
   ],
 
   reception: {
-    title: "Grand Reception",
-    subtitle: "An Evening of Champagne, Music & Celebration",
-    date: "SATURDAY, 13 FEBRUARY 2027",
-    time: "8:00 PM ONWARDS",
-    venue: "Darbar Hall, The Raj Vilas Palace, Jaipur",
-    dressCode: "BLACK TIE & SAREES",
-    swatchHex: "#1c1917"
+    title: "Wedding Celebration",
+    subtitle: "One sacred bond, seven promises, countless moments of togetherness.",
+    date: "SUNDAY, 25 JANUARY 2027",
+    time: "EVENING",
+    venue: "Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur",
+    dressCode: "ROYAL TRADITIONAL",
+    swatchHex: "#6e1f2f"
   },
 
   rsvp: {
     deadline: "15 January 2027",
-    // International format without '+' or spaces for WhatsApp deep links
-    whatsappNumber: "919876543210",
-    email: "rsvp@aaravwedsananya.example.com",
-    hostNames: "The Sharma & Kapoor Families",
-    messagePrefix: "Namaste! Confirming our RSVP for Aarav & Ananya's Wedding:"
+    // International format without '+' or spaces for WhatsApp deep links (optional)
+    whatsappNumber: "",
+    email: "",
+    hostNames: "Agarwal & Singhal Families",
+    closingText:
+      "With folded hands and hearts full of joy, we await your gracious presence.",
+    messagePrefix: "Namaste! Confirming our RSVP for Swati & Parag's Wedding:"
   },
 
   audio: {
