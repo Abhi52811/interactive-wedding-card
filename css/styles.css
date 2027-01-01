@@ -305,8 +305,25 @@ button {
   padding: 0.75rem;
 }
 
-.letter-peek__ganesh {
-  margin-bottom: 0.3rem;
+.letter-peek__medallion {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  border: 1.2px solid var(--gold);
+  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+}
+
+.letter-peek__medallion::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 0.8px dashed rgba(201, 166, 91, 0.7);
+  pointer-events: none;
 }
 
 .letter-peek__eyebrow {
@@ -566,20 +583,32 @@ button {
 }
 
 .hero__medallion {
-  width: 62px;
-  height: 62px;
+  position: relative;
+  width: 66px;
+  height: 66px;
   margin: 0 auto 0.85rem;
   border-radius: 50%;
   background: var(--bg-card);
-  border: 1px solid rgba(201, 166, 91, 0.55);
+  border: 1.4px solid var(--gold);
   box-shadow: 0 6px 16px rgba(15, 58, 42, 0.1);
   display: grid;
   place-items: center;
 }
 
-.hero__medallion svg {
-  width: 54px;
-  height: 54px;
+.hero__medallion::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 166, 91, 0.72);
+  pointer-events: none;
+}
+
+.ganesha-emblem {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  display: block;
 }
 
 .hero__eyebrow {
@@ -1175,9 +1204,25 @@ button {
 }
 
 .closing__emblem {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.85rem;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.85rem;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.4px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(15, 58, 42, 0.1);
+  display: grid;
+  place-items: center;
+}
+
+.closing__emblem::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 166, 91, 0.72);
+  pointer-events: none;
 }
 
 .closing__families {
