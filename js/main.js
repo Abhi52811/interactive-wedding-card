@@ -360,35 +360,149 @@
   }
 
   /* ------------------------------------------------------------------
-   * 7. Save the Date — Interactive "Light the Diya"
+   * 7. Save the Date — Scratchable Arch (180ms Throttled, 60fps)
    * ------------------------------------------------------------------ */
-  function initLightDiya() {
-    const card = $("diyaCard");
-    const trigger = $("diyaTrigger");
-    const flame = $("diyaFlame");
-    const hint = $("diyaHint");
+  function initSaveDateScratch() {
+    const card = $("diyaCard") || $("saveDateArch");
+    const canvas = $("scratchCanvas");
+    const hint = $("scratchHint");
     const confettiHost = $("diyaConfetti");
-    if (!card || !trigger) return;
+    if (!card || !canvas) return;
 
-    let isLit = false;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
 
-    function lightDiya() {
-      if (isLit) return;
-      isLit = true;
-      card.classList.add("is-lit");
-      if (flame) flame.classList.add("is-lit");
-      trigger.setAttribute("aria-pressed", "true");
-      if (hint) hint.textContent = "The diya is lit...";
-      spawnBurst(confettiHost);
+    let isRevealed = false;
+    let isDrawing = false;
+    let lastPt = null;
+    let moveCount = 0;
+    let lastCheckMs = 0;
+
+    function drawFoilSurface() {
+      if (isRevealed) return;
+      const w = canvas.clientWidth || card.clientWidth || 320;
+      const h = canvas.clientHeight || card.clientHeight || 360;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#cfc8ba");
+      grad.addColorStop(0.3, "#efeae0");
+      grad.addColorStop(0.55, "#c9a65b");
+      grad.addColorStop(0.8, "#eae3d5");
+      grad.addColorStop(1, "#b8964e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 16) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h * 0.6, h);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "rgba(20, 77, 56, 0.25)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, 14, w - 28, h - 28);
+
+      ctx.fillStyle = "rgba(15, 58, 42, 0.72)";
+      ctx.font = "600 11px Montserrat, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦  SCRATCH TO REVEAL THE DATE  ✦", w / 2, h / 2);
     }
 
-    trigger.addEventListener("click", lightDiya);
-    trigger.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        lightDiya();
+    function getLocalPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function scratchLine(from, to) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 42;
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(to.x, to.y, 21, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function checkScratchProgress(force) {
+      if (isRevealed) return;
+      const now = performance.now();
+      if (!force && now - lastCheckMs < 180) return;
+      lastCheckMs = now;
+
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      let sampled = 0;
+      for (let i = 3; i < data.length; i += 64) {
+        sampled++;
+        if (data[i] < 64) cleared++;
+      }
+      if (sampled > 0 && cleared / sampled >= 0.45) {
+        isRevealed = true;
+        canvas.classList.add("is-revealed");
+        card.classList.add("is-revealed", "is-lit");
+        if (hint) hint.classList.add("is-hidden");
+        spawnBurst(confettiHost);
+      }
+    }
+
+    canvas.style.touchAction = "none";
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isRevealed) return;
+      isDrawing = true;
+      lastPt = getLocalPoint(e);
+      scratchLine(lastPt, lastPt);
+      if (hint) hint.classList.add("is-hidden");
+      if (canvas.setPointerCapture) {
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
       }
     });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || isRevealed || !lastPt) return;
+      const pt = getLocalPoint(e);
+      scratchLine(lastPt, pt);
+      lastPt = pt;
+      moveCount++;
+      if (moveCount % 10 === 0) checkScratchProgress(false);
+    });
+
+    const endStroke = () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      checkScratchProgress(true);
+    };
+
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    drawFoilSurface();
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => {
+        if (!isRevealed) drawFoilSurface();
+      });
+      ro.observe(card);
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -464,153 +578,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 9. Interactive Scratch-to-Reveal Foil Card (180ms Throttled)
-   * ------------------------------------------------------------------ */
-  function initScratchCard() {
-    const card = $("scratchCard");
-    const canvas = $("scratchCanvas");
-    const hint = $("scratchHint");
-    const sparklesHost = $("scratchSparkles");
-    if (!card || !canvas) return;
-
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-
-    let isRevealed = false;
-    let isDrawing = false;
-    let lastPt = null;
-    let moveCount = 0;
-    let lastCheckMs = 0;
-
-    function drawFoilSurface() {
-      if (isRevealed) return;
-      const w = canvas.clientWidth || 320;
-      const h = canvas.clientHeight || 190;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#cfc8ba");
-      grad.addColorStop(0.3, "#efeae0");
-      grad.addColorStop(0.55, "#c9a65b");
-      grad.addColorStop(0.8, "#eae3d5");
-      grad.addColorStop(1, "#b8964e");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-      ctx.lineWidth = 1;
-      for (let x = -h; x < w + h; x += 16) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + h * 0.6, h);
-        ctx.stroke();
-      }
-
-      ctx.strokeStyle = "rgba(20, 77, 56, 0.25)";
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(10, 10, w - 20, h - 20);
-
-      ctx.fillStyle = "rgba(15, 58, 42, 0.62)";
-      ctx.font = "600 11px Montserrat, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("✦  SCRATCH TO REVEAL  ✦", w / 2, h / 2);
-    }
-
-    function getLocalPoint(e) {
-      const rect = canvas.getBoundingClientRect();
-      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    }
-
-    function scratchLine(from, to) {
-      ctx.save();
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 38;
-      ctx.beginPath();
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(to.x, to.y);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(to.x, to.y, 19, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function checkScratchProgress(force) {
-      if (isRevealed) return;
-      const now = performance.now();
-      if (!force && now - lastCheckMs < 180) return;
-      lastCheckMs = now;
-
-      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let cleared = 0;
-      let sampled = 0;
-      for (let i = 3; i < data.length; i += 64) {
-        sampled++;
-        if (data[i] < 64) cleared++;
-      }
-      if (sampled > 0 && cleared / sampled >= 0.45) {
-        isRevealed = true;
-        canvas.classList.add("is-revealed");
-        card.classList.add("is-revealed");
-        if (hint) hint.classList.add("is-hidden");
-        spawnBurst(sparklesHost);
-      }
-    }
-
-    canvas.style.touchAction = "none";
-
-    canvas.addEventListener("pointerdown", (e) => {
-      if (isRevealed) return;
-      isDrawing = true;
-      lastPt = getLocalPoint(e);
-      scratchLine(lastPt, lastPt);
-      if (hint) hint.classList.add("is-hidden");
-      if (canvas.setPointerCapture) {
-        try {
-          canvas.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      }
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!isDrawing || isRevealed || !lastPt) return;
-      const pt = getLocalPoint(e);
-      scratchLine(lastPt, pt);
-      lastPt = pt;
-      moveCount++;
-      if (moveCount % 10 === 0) checkScratchProgress(false);
-    });
-
-    const endStroke = () => {
-      if (!isDrawing) return;
-      isDrawing = false;
-      lastPt = null;
-      checkScratchProgress(true);
-    };
-
-    canvas.addEventListener("pointerup", endStroke);
-    canvas.addEventListener("pointercancel", endStroke);
-
-    drawFoilSurface();
-    if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => {
-        if (!isRevealed) drawFoilSurface();
-      });
-      ro.observe(card);
-    }
-  }
-
-  /* ------------------------------------------------------------------
-   * 10. Royal Emerald SVG Illustrations + 3D Looping Carousels
+   * 9. Royal Emerald SVG Illustrations + 3D Looping Carousels
    * ------------------------------------------------------------------ */
   function getFestivitySvg(type) {
     const svgs = {
@@ -785,9 +753,8 @@
     const audioCtrl = createAudioController();
     initOpener(audioCtrl);
     initSectionObserver();
-    initLightDiya();
+    initSaveDateScratch();
     initCountdownAndCalendar();
-    initScratchCard();
     initCarousels();
     initLocation();
   });

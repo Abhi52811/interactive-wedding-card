@@ -655,7 +655,7 @@ button {
 }
 
 /* ==========================================================================
-   2. Save the Date — Light the Diya
+   2. Save the Date — Scratchable Emerald Arch
    ========================================================================== */
 
 .diya-arch-card {
@@ -669,9 +669,17 @@ button {
   overflow: visible;
 }
 
+.diya-arch-card__surface {
+  position: relative;
+  border-radius: 202px 202px 16px 16px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
 .diya-arch-card__inner {
   position: relative;
-  padding: 2.6rem 1.4rem 1.85rem;
+  padding: 2.75rem 1.4rem 1.9rem;
   border-radius: 202px 202px 16px 16px;
   border: 1.5px solid rgba(201, 166, 91, 0.72);
   text-align: center;
@@ -687,9 +695,7 @@ button {
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.26em;
-  color: var(--gold);
-  opacity: 0.7;
-  transition: opacity 0.45s ease;
+  color: var(--gold-light);
 }
 
 .diya-arch-card__date {
@@ -697,81 +703,49 @@ button {
   font-family: var(--font-serif);
   font-size: 1.85rem;
   font-weight: 600;
-  color: #f9fbf8;
-  opacity: 0.72;
-  transition: opacity 0.45s ease, color 0.45s ease;
+  color: var(--gold-light);
 }
 
 .diya-arch-card__detail {
   margin: 0;
   font-size: 0.92rem;
   font-weight: 500;
-  color: rgba(249, 251, 248, 0.78);
-  transition: color 0.45s ease;
-}
-
-.diya-arch-card__venue {
-  margin: 0.25rem 0 1.4rem;
-  font-size: 0.82rem;
-  color: rgba(249, 251, 248, 0.65);
-}
-
-.diya-arch-card.is-lit .diya-arch-card__day,
-.diya-arch-card.is-lit .diya-arch-card__date {
-  opacity: 1;
-  color: var(--gold-light);
-}
-
-.diya-arch-card.is-lit .diya-arch-card__detail {
   color: #ffffff;
 }
 
-.diya-trigger {
+.diya-arch-card__venue {
+  margin: 0.25rem 0 1.2rem;
+  font-size: 0.82rem;
+  color: rgba(249, 251, 248, 0.82);
+}
+
+.diya-emblem {
   position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  padding: 0.5rem 1rem 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
+  padding-top: 0.5rem;
 }
 
 .diya-glow {
   position: absolute;
-  top: -18px;
+  top: -16px;
   left: 50%;
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  transform: translateX(-50%) scale(0.6);
+  transform: translateX(-50%);
   background: radial-gradient(circle, rgba(255, 224, 130, 0.55) 0%, rgba(255, 180, 60, 0) 70%);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.diya-arch-card.is-lit .diya-glow {
-  opacity: 1;
-  transform: translateX(-50%) scale(1.15);
 }
 
 .diya-flame {
-  width: 16px;
-  height: 24px;
+  width: 15px;
+  height: 22px;
   margin-bottom: -6px;
   border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
   background: radial-gradient(circle at 50% 65%, #fff9d6 0%, #ffc845 55%, #e67217 100%);
   box-shadow: 0 0 14px rgba(255, 200, 69, 0.8);
-  opacity: 0;
-  transform: scale(0.4);
-  transform-origin: bottom center;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.diya-arch-card.is-lit .diya-flame {
-  opacity: 1;
-  transform: scale(1);
   animation: flameFlicker 1.4s ease-in-out infinite alternate;
 }
 
@@ -780,13 +754,48 @@ button {
   to { transform: scale(1.06, 1.12) rotate(2deg); }
 }
 
-.diya-hint {
-  margin: 0.45rem 0 0;
-  font-size: 0.7rem;
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 202px 202px 16px 16px;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.45s ease;
+}
+
+.diya-arch-card.is-revealed .scratch-canvas,
+.scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-hint {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 58, 42, 0.92);
+  border: 1px solid var(--gold);
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-light);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(15, 58, 42, 0.25);
+  transition: opacity 0.3s ease;
+}
+
+.diya-arch-card.is-revealed .scratch-hint,
+.scratch-hint.is-hidden {
+  opacity: 0;
 }
 
 /* Capped CSS-only burst on Diya light */
@@ -867,119 +876,6 @@ button {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--gold);
-}
-
-/* ==========================================================================
-   2B. Scratch to Reveal Card (Royal Emerald + Champagne Gold)
-   ========================================================================== */
-
-.scratch-section {
-  padding-top: 1rem;
-}
-
-.scratch-card {
-  position: relative;
-  max-width: 380px;
-  height: 215px;
-  margin: 0 auto;
-  border-radius: 20px;
-  border: 2px solid var(--gold);
-  background: linear-gradient(155deg, var(--bg-card) 0%, #eaf1eb 100%);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
-}
-
-.scratch-reveal {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.scratch-reveal__motif {
-  margin-bottom: 0.3rem;
-}
-
-.scratch-reveal__monogram {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--emerald);
-  line-height: 1.1;
-}
-
-.scratch-reveal__date {
-  margin: 0.3rem 0 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-dark);
-}
-
-.scratch-reveal__note {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1rem;
-  color: var(--text-muted);
-}
-
-.scratch-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  touch-action: none;
-  transition: opacity 0.45s ease;
-}
-
-.scratch-card.is-revealed .scratch-canvas,
-.scratch-canvas.is-revealed {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.scratch-sparkles {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.scratch-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  z-index: 5;
-  padding: 0.38rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(251, 252, 249, 0.94);
-  border: 1px solid var(--gold);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.scratch-card.is-revealed .scratch-hint,
-.scratch-hint.is-hidden {
-  opacity: 0;
 }
 
 /* ==========================================================================

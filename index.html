@@ -183,32 +183,38 @@
       <div id="diyaCard" class="diya-arch-card">
         <div id="diyaConfetti" class="diya-confetti" aria-hidden="true"></div>
 
-        <div class="diya-arch-card__inner">
-          <p class="eyebrow diya-arch-card__eyebrow">THE AUSPICIOUS DAY</p>
-          <p id="stdDay" class="diya-arch-card__day">SUNDAY</p>
-          <h3 id="stdDate" class="diya-arch-card__date">25 January 2027</h3>
-          <div class="gold-divider gold-divider--light" aria-hidden="true"></div>
-          <p id="stdTime" class="diya-arch-card__detail">Wedding &middot; Evening</p>
-          <p id="stdVenue" class="diya-arch-card__venue">Eden Garden and Resorts, Jaipur</p>
+        <div class="diya-arch-card__surface">
+          <div class="diya-arch-card__inner">
+            <p class="eyebrow diya-arch-card__eyebrow">THE AUSPICIOUS DAY</p>
+            <p id="stdDay" class="diya-arch-card__day">SUNDAY</p>
+            <h3 id="stdDate" class="diya-arch-card__date">25 January 2027</h3>
+            <div class="gold-divider gold-divider--light" aria-hidden="true"></div>
+            <p id="stdTime" class="diya-arch-card__detail">Wedding &middot; Evening</p>
+            <p id="stdVenue" class="diya-arch-card__venue">Eden Garden and Resorts, Jaipur</p>
 
-          <!-- Interactive Brass Diya -->
-          <button id="diyaTrigger" class="diya-trigger" type="button" aria-label="Tap the diya to light it">
-            <span class="diya-glow" aria-hidden="true"></span>
-            <span id="diyaFlame" class="diya-flame" aria-hidden="true"></span>
-            <svg class="diya-brass-svg" viewBox="0 0 100 56" width="84" height="48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="brassGrad" x1="0" y1="0" x2="100" y2="56" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#f3dfaa" />
-                  <stop offset="50%" stop-color="#c9a65b" />
-                  <stop offset="100%" stop-color="#8b6926" />
-                </linearGradient>
-              </defs>
-              <path d="M12 22 C18 42, 34 46, 50 46 C66 46, 82 42, 88 22 C74 27, 26 27, 12 22 Z" fill="url(#brassGrad)" stroke="#f3dfaa" stroke-width="1.2" />
-              <ellipse cx="50" cy="22" rx="38" ry="6" fill="#3a2511" stroke="#c9a65b" stroke-width="1.2" />
-              <path d="M36 46 L32 53 H68 L64 46 Z" fill="url(#brassGrad)" />
-            </svg>
-          </button>
-          <p id="diyaHint" class="diya-hint">Tap the diya to light it</p>
+            <!-- Glowing Brass Diya Emblem -->
+            <div class="diya-emblem" aria-hidden="true">
+              <span class="diya-glow"></span>
+              <span id="diyaFlame" class="diya-flame"></span>
+              <svg class="diya-brass-svg" viewBox="0 0 100 56" width="76" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="brassGrad" x1="0" y1="0" x2="100" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f3dfaa" />
+                    <stop offset="50%" stop-color="#c9a65b" />
+                    <stop offset="100%" stop-color="#8b6926" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 22 C18 42, 34 46, 50 46 C66 46, 82 42, 88 22 C74 27, 26 27, 12 22 Z" fill="url(#brassGrad)" stroke="#f3dfaa" stroke-width="1.2" />
+                <ellipse cx="50" cy="22" rx="38" ry="6" fill="#3a2511" stroke="#c9a65b" stroke-width="1.2" />
+                <path d="M36 46 L32 53 H68 L64 46 Z" fill="url(#brassGrad)" />
+              </svg>
+            </div>
+          </div>
+
+          <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch off foil to reveal the wedding date"></canvas>
+          <div id="scratchHint" class="scratch-hint" aria-hidden="true">
+            <span>SCRATCH TO REVEAL THE DATE</span>
+          </div>
         </div>
       </div>
 
@@ -243,39 +249,6 @@
           </svg>
           ADD TO CALENDAR
         </button>
-      </div>
-    </section>
-
-    <!-- 2B. SCRATCH TO REVEAL -->
-    <section id="scratchSection" class="section scratch-section" aria-labelledby="scratchHeading">
-      <div class="section__header">
-        <p class="eyebrow">A LITTLE SURPRISE</p>
-        <h2 id="scratchHeading" class="section__title">Scratch to Reveal</h2>
-      </div>
-
-      <div id="scratchCard" class="scratch-card">
-        <div id="scratchReveal" class="scratch-reveal">
-          <div class="scratch-reveal__motif" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="32" r="28" stroke="#c9a65b" stroke-width="1.2" stroke-dasharray="3 3" />
-              <path d="M25 20 C28 14, 36 14, 39 20 Z" stroke="#c9a65b" stroke-width="1.3" fill="#c9a65b" fill-opacity="0.16" />
-              <path d="M23 24 C17 23, 15 33, 21 36" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
-              <path d="M41 24 C47 23, 49 33, 43 36" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
-              <path d="M24 27 C24 20, 40 20, 40 27 C40 32, 35 34, 33 37 C31 40, 32 44, 35 45 C38 46, 40 43, 38 41" stroke="#c9a65b" stroke-width="1.5" stroke-linecap="round" />
-              <path d="M20 50 Q32 55 44 50" stroke="#c9a65b" stroke-width="1.2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <p class="scratch-reveal__monogram">S &amp; P</p>
-          <p class="scratch-reveal__date">25 January 2027</p>
-          <p class="scratch-reveal__note">See you soon!</p>
-        </div>
-
-        <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch off foil to reveal the wedding date"></canvas>
-        <div id="scratchSparkles" class="scratch-sparkles" aria-hidden="true"></div>
-
-        <div id="scratchHint" class="scratch-hint" aria-hidden="true">
-          <span>Scratch with your finger</span>
-        </div>
       </div>
     </section>
 
