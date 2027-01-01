@@ -700,12 +700,6 @@ button {
 .card-floral--bl { bottom: 10px; left: 10px; }
 .card-floral--br { bottom: 10px; right: 10px; }
 
-.save-date-icon {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.7rem;
-}
-
 .diya-arch-card__eyebrow {
   color: var(--gold-light);
 }
