@@ -1,0 +1,19 @@
+# OS & Finder
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+.env
+.env.*
+
+# Node / local dev tooling (not required to run the site)
+node_modules/
