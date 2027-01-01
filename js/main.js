@@ -43,6 +43,7 @@
     document.title = `${couple.title || "Shubh Vivaah"} — ${brideName} & ${groomName}`;
 
     setText("bookCoverCouple", `${brideName} & ${groomName}`);
+    setText("sealMonogram", couple.monogram || `${brideName[0]} & ${groomName[0]}`);
     setText("heroCoupleGroom", brideName);
     setText("heroCoupleBride", groomName);
     setText("heroGroomParents", parents.brideParents || "");
@@ -237,12 +238,12 @@
   }
 
   /* ------------------------------------------------------------------
-   * 4. Preloader & Jharokha Shutter Doors Opener
+   * 4. Preloader & Wax-Sealed Pleated Envelope Opener
    * ------------------------------------------------------------------ */
-  function initJharokhaOpener(audioCtrl) {
+  function initOpener(audioCtrl) {
     const preloader = $("preloader");
-    const overlay = $("jharokhaOverlay");
-    const doors = $("jharokhaDoors");
+    const overlay = $("envelopeOverlay");
+    const sealTrigger = $("waxSealTrigger");
     const main = $("invitationMain");
     let opened = false;
 
@@ -256,7 +257,7 @@
       window.addEventListener("load", () => window.setTimeout(dismissPreloader, 150), { once: true });
     }
 
-    function openJharokha() {
+    function openEnvelope() {
       if (opened) return;
       opened = true;
       if (overlay) overlay.classList.add("is-open");
@@ -268,16 +269,16 @@
       window.setTimeout(() => {
         if (overlay) overlay.classList.add("is-hidden");
         revealHeroNames();
-      }, 850);
+      }, 1100);
     }
 
-    const tapTarget = doors || overlay;
+    const tapTarget = sealTrigger || overlay;
     if (tapTarget) {
-      tapTarget.addEventListener("click", openJharokha);
+      tapTarget.addEventListener("click", openEnvelope);
       tapTarget.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openJharokha();
+          openEnvelope();
         }
       });
     } else {
@@ -782,7 +783,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     populateConfigFields();
     const audioCtrl = createAudioController();
-    initJharokhaOpener(audioCtrl);
+    initOpener(audioCtrl);
     initSectionObserver();
     initLightDiya();
     initCountdownAndCalendar();

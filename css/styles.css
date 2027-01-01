@@ -231,194 +231,304 @@ button {
 }
 
 /* ==========================================================================
-   1. Royal Emerald Jharokha Shutter Doors Opener
+   1. Royal Emerald Wax-Sealed Pleated Envelope + Parting Silk Ribbon (60fps)
    ========================================================================== */
 
-.jharokha-overlay {
+.envelope-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #f9fbf8 0%, #e5ede6 100%);
-  transition: opacity 0.75s ease, visibility 0.75s ease;
+  background: radial-gradient(circle at 50% 45%, #fbfcf9 0%, #e4ede5 100%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
-.jharokha-overlay.is-hidden {
+.envelope-overlay.is-open {
+  background: transparent;
+  pointer-events: none;
+}
+
+.envelope-overlay.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.jharokha-stage {
+.envelope-stage {
   position: relative;
-  perspective: 1500px;
-}
-
-.jharokha-frame {
-  position: relative;
-  width: min(84vw, 336px);
-  height: min(74vh, 470px);
-  padding: 0;
-  border: 3px solid var(--gold);
-  border-radius: 170px 170px 18px 18px;
-  background: linear-gradient(165deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-  box-shadow: 0 24px 50px rgba(15, 58, 42, 0.32);
-  cursor: pointer;
-  overflow: hidden;
-  transform-style: preserve-3d;
-}
-
-.jharokha-inner {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 2.5rem 1.5rem 3.5rem;
+  perspective: 1400px;
+}
+
+/* 4 Diagonal Pleated Ivory-Sage Silk Flaps */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background-color: #eef4ee;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+}
+
+.envelope-flap--left {
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+  background-image:
+    repeating-linear-gradient(28deg, rgba(20, 77, 56, 0.04) 0 10px, rgba(255, 255, 255, 0.35) 10px 20px),
+    linear-gradient(135deg, #f6f9f6 0%, #dde8df 100%);
+  box-shadow: inset -1px 0 0 rgba(201, 166, 91, 0.45);
+}
+
+.envelope-flap--right {
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+  background-image:
+    repeating-linear-gradient(-28deg, rgba(20, 77, 56, 0.04) 0 10px, rgba(255, 255, 255, 0.35) 10px 20px),
+    linear-gradient(225deg, #f6f9f6 0%, #dde8df 100%);
+}
+
+.envelope-flap--bottom {
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(20, 77, 56, 0.03) 0 12px, rgba(255, 255, 255, 0.3) 12px 24px),
+    linear-gradient(0deg, #dce8de 0%, #f4f8f4 100%);
+  transform-origin: bottom center;
+}
+
+.envelope-flap--top {
+  clip-path: polygon(0 0, 100% 0, 50% 53%);
+  background-image:
+    repeating-linear-gradient(180deg, rgba(20, 77, 56, 0.035) 0 12px, rgba(255, 255, 255, 0.35) 12px 24px),
+    linear-gradient(180deg, #e5efe6 0%, #fbfcf9 100%);
+  border-bottom: 2px solid rgba(201, 166, 91, 0.5);
+  transform-origin: top center;
+}
+
+.envelope-overlay.is-open .envelope-flap--top {
+  transform: translate3d(0, -105%, 0) rotateX(65deg);
+  opacity: 0;
+}
+
+.envelope-overlay.is-open .envelope-flap--bottom {
+  transform: translate3d(0, 105%, 0);
+  opacity: 0;
+}
+
+.envelope-overlay.is-open .envelope-flap--left {
+  transform: translate3d(-105%, 0, 0);
+  opacity: 0;
+}
+
+.envelope-overlay.is-open .envelope-flap--right {
+  transform: translate3d(105%, 0, 0);
+  opacity: 0;
+}
+
+/* Parting Silk Veil / Ribbon Layers */
+.envelope-veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(20, 77, 56, 0.08), rgba(251, 252, 249, 0.55), rgba(20, 77, 56, 0.06));
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.envelope-veil--left {
+  left: 0;
+  border-right: 1px solid rgba(201, 166, 91, 0.45);
+}
+
+.envelope-veil--right {
+  right: 0;
+  border-left: 1px solid rgba(201, 166, 91, 0.45);
+}
+
+.envelope-overlay.is-open .envelope-veil--left {
+  transform: translate3d(-110%, 0, 0);
+  opacity: 0;
+}
+
+.envelope-overlay.is-open .envelope-veil--right {
+  transform: translate3d(110%, 0, 0);
+  opacity: 0;
+}
+
+.envelope-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 3;
+  background: linear-gradient(90deg, #0f3a2a, #1b6046 50%, #0f3a2a);
+  border-left: 1px solid rgba(201, 166, 91, 0.7);
+  border-right: 1px solid rgba(201, 166, 91, 0.7);
+  transition: transform 0.75s ease, opacity 0.55s ease;
+}
+
+.envelope-overlay.is-open .envelope-ribbon-v {
+  transform: translate3d(-50%, 0, 0) scaleY(0.15);
+  opacity: 0;
+}
+
+/* Central Silk Bow Knot */
+.envelope-bow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 4;
+  width: 170px;
+  height: 70px;
+  pointer-events: none;
+  transition: transform 0.65s ease, opacity 0.5s ease;
+}
+
+.envelope-bow__loop {
+  position: absolute;
+  top: 12px;
+  width: 72px;
+  height: 44px;
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(135deg, #1b6046, #0f3a2a);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 8px 18px rgba(15, 58, 42, 0.25);
+}
+
+.envelope-bow__loop--left {
+  left: 6px;
+  transform: rotate(-14deg);
+}
+
+.envelope-bow__loop--right {
+  right: 6px;
+  transform: rotate(14deg);
+}
+
+.envelope-bow__knot {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  border: 1px solid var(--emerald-dark);
+}
+
+.envelope-overlay.is-open .envelope-bow {
+  transform: translate3d(-50%, -50%, 0) scale(1.25);
+  opacity: 0;
+}
+
+/* Center Wax Seal & Labels */
+.envelope-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  color: var(--gold-light);
+  transition: transform 0.55s ease, opacity 0.45s ease;
 }
 
-.jharokha-emblem {
-  width: 76px;
-  height: 76px;
-  margin-bottom: 0.75rem;
+.envelope-overlay.is-open .envelope-center {
+  transform: translate3d(-50%, -50%, 0) scale(1.12);
+  opacity: 0;
 }
 
-.jharokha-eyebrow {
-  margin: 0 0 0.3rem;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  color: var(--gold);
+.envelope-eyebrow {
+  margin: 0 0 0.2rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(251, 252, 249, 0.92);
+  border: 1px solid rgba(201, 166, 91, 0.6);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--emerald);
 }
 
-.jharokha-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--gold-light);
-}
-
-.jharokha-couple {
-  margin: 0;
+.envelope-couple {
+  margin: 0.25rem 0 0.9rem;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.25rem;
-  color: #f9fbf8;
+  font-weight: 600;
+  color: var(--emerald-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* 3D Lattice Shutter Doors */
-.jharokha-door {
-  position: absolute;
-  top: 0;
-  bottom: 24px;
-  width: 50%;
-  z-index: 3;
-  background: linear-gradient(160deg, #17573f 0%, #0e3828 100%);
-  border-bottom: 2px solid var(--gold);
-  backface-visibility: hidden;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.jharokha-door--left {
-  left: 0;
-  border-right: 1px solid rgba(201, 166, 91, 0.7);
-  transform-origin: left center;
-}
-
-.jharokha-door--right {
-  right: 0;
-  border-left: 1px solid rgba(201, 166, 91, 0.7);
-  transform-origin: right center;
-}
-
-.jharokha-overlay.is-open .jharokha-door--left {
-  transform: rotateY(-128deg);
-}
-
-.jharokha-overlay.is-open .jharokha-door--right {
-  transform: rotateY(128deg);
-}
-
-.jharokha-door__lattice {
-  position: absolute;
-  inset: 14px;
-  border: 1.5px solid rgba(201, 166, 91, 0.65);
-  background-image:
-    repeating-linear-gradient(45deg, rgba(201, 166, 91, 0.2) 0 1px, transparent 1px 14px),
-    repeating-linear-gradient(-45deg, rgba(201, 166, 91, 0.2) 0 1px, transparent 1px 14px);
-}
-
-.jharokha-door__knob {
-  position: absolute;
-  top: 52%;
-  width: 10px;
-  height: 10px;
+.wax-seal {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  padding: 0;
+  border: none;
   border-radius: 50%;
-  background: var(--gold-light);
-  border: 1px solid var(--gold-dark);
+  background: radial-gradient(circle at 32% 28%, #f4dc9e 0%, #c9a65b 48%, #8f6b24 100%);
+  box-shadow:
+    0 14px 28px rgba(15, 58, 42, 0.34),
+    inset 0 3px 6px rgba(255, 250, 232, 0.65),
+    inset 0 -5px 10px rgba(72, 50, 14, 0.45);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.22s ease;
 }
 
-.jharokha-door--left .jharokha-door__knob {
-  right: 8px;
+.wax-seal:hover {
+  transform: scale(1.04);
 }
 
-.jharokha-door--right .jharokha-door__knob {
-  left: 8px;
+.wax-seal:active {
+  transform: scale(0.96);
 }
 
-/* Floral / Marigold Sill */
-.jharokha-sill {
+.wax-seal__rim {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 26px;
-  z-index: 4;
-  background: linear-gradient(180deg, #1b5c43, #0f3a2a);
-  border-top: 1.5px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-}
-
-.sill-bloom {
-  width: 14px;
-  height: 14px;
+  inset: 7px;
   border-radius: 50%;
+  border: 1.5px solid rgba(20, 77, 56, 0.65);
+  box-shadow: inset 0 2px 6px rgba(72, 50, 14, 0.35);
 }
 
-.sill-bloom--gold {
-  background: radial-gradient(circle at 35% 35%, #ffe08a, #d98218);
+.wax-seal__core {
+  position: relative;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #1c6549, #0e3828 85%);
+  border: 1.5px solid var(--gold-light);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
-.sill-bloom--sage {
-  background: radial-gradient(circle at 35% 35%, #e5ede6, #749b83);
+.wax-seal__monogram {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
 }
 
-.jharokha-cta {
-  position: absolute;
-  left: 50%;
-  bottom: 36px;
-  transform: translateX(-50%);
-  z-index: 5;
+.envelope-cta {
+  margin: 0.95rem 0 0;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.95rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 999px;
   background: rgba(15, 58, 42, 0.92);
   border: 1px solid var(--gold);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   color: var(--gold-light);

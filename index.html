@@ -20,55 +20,42 @@
     </div>
   </div>
 
-  <!-- 1. Royal Emerald Jharokha Shutter Doors Opener -->
-  <div id="jharokhaOverlay" class="jharokha-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Jharokha Doors">
-    <div class="jharokha-stage">
-      <button id="jharokhaDoors" class="jharokha-frame" type="button" aria-label="Tap to open the jharokha doors and view the wedding invitation">
-        <!-- Inner Arch Content revealed as doors swing open -->
-        <div class="jharokha-inner">
-          <div class="jharokha-emblem" aria-hidden="true">
-            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="50" stroke="#c9a65b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75" />
-              <circle cx="60" cy="60" r="43" stroke="#c9a65b" stroke-width="1.5" />
-              <path d="M47 34 C51 22, 69 22, 73 34 Z" stroke="#c9a65b" stroke-width="1.8" fill="#c9a65b" fill-opacity="0.2" />
-              <path d="M55 24 L60 15 L65 24" stroke="#c9a65b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="60" cy="14" r="2.2" fill="#c9a65b" />
-              <path d="M43 40 C31 38, 28 56, 39 61 C42 62, 44 56, 44 50" stroke="#c9a65b" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M77 40 C89 38, 92 56, 81 61 C78 62, 76 56, 76 50" stroke="#c9a65b" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M44 45 C44 34, 76 34, 76 45 C76 54, 67 58, 63 63 C60 67, 59 75, 65 78 C71 81, 75 76, 72 72" stroke="#c9a65b" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M36 86 Q48 93 60 86 Q72 93 84 86 Q72 99 60 95 Q48 99 36 86 Z" stroke="#c9a65b" stroke-width="1.5" fill="#c9a65b" fill-opacity="0.18" />
-            </svg>
-          </div>
-          <p class="jharokha-eyebrow">SHUBH VIVAAH</p>
-          <h1 class="jharokha-title">YOU ARE<br />INVITED</h1>
-          <div class="gold-divider" aria-hidden="true"></div>
-          <p id="bookCoverCouple" class="jharokha-couple">Swati &amp; Parag</p>
-        </div>
+  <!-- 1. Royal Emerald Wax-Sealed Pleated Envelope Opener -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-stage">
+      <!-- 4 Diagonal Pleated Ivory-Sage Silk Flaps -->
+      <div class="envelope-flap envelope-flap--left" aria-hidden="true"></div>
+      <div class="envelope-flap envelope-flap--right" aria-hidden="true"></div>
+      <div class="envelope-flap envelope-flap--bottom" aria-hidden="true"></div>
+      <div class="envelope-flap envelope-flap--top" aria-hidden="true"></div>
 
-        <!-- Left & Right 3D Emerald Lattice Shutter Doors -->
-        <div class="jharokha-door jharokha-door--left" aria-hidden="true">
-          <div class="jharokha-door__lattice"></div>
-          <span class="jharokha-door__knob"></span>
-        </div>
-        <div class="jharokha-door jharokha-door--right" aria-hidden="true">
-          <div class="jharokha-door__lattice"></div>
-          <span class="jharokha-door__knob"></span>
-        </div>
+      <!-- Parting Silk Ribbon / Veil Layers -->
+      <div class="envelope-veil envelope-veil--left" aria-hidden="true"></div>
+      <div class="envelope-veil envelope-veil--right" aria-hidden="true"></div>
+      <div class="envelope-ribbon-v" aria-hidden="true"></div>
+      <div class="envelope-bow" aria-hidden="true">
+        <span class="envelope-bow__loop envelope-bow__loop--left"></span>
+        <span class="envelope-bow__loop envelope-bow__loop--right"></span>
+        <span class="envelope-bow__knot"></span>
+      </div>
 
-        <!-- Floral / Marigold Sill -->
-        <div class="jharokha-sill" aria-hidden="true">
-          <span class="sill-bloom sill-bloom--gold"></span>
-          <span class="sill-bloom sill-bloom--sage"></span>
-          <span class="sill-bloom sill-bloom--gold"></span>
-          <span class="sill-bloom sill-bloom--sage"></span>
-          <span class="sill-bloom sill-bloom--gold"></span>
-        </div>
+      <!-- Center Tactile 3D Wax Seal Trigger -->
+      <div class="envelope-center">
+        <p class="envelope-eyebrow">SHUBH VIVAAH</p>
+        <p id="bookCoverCouple" class="envelope-couple">Swati &amp; Parag</p>
 
-        <div class="jharokha-cta">
+        <button id="waxSealTrigger" class="wax-seal" type="button" aria-label="Tap wax seal to open the wedding invitation">
+          <span class="wax-seal__rim" aria-hidden="true"></span>
+          <span class="wax-seal__core">
+            <span id="sealMonogram" class="wax-seal__monogram">S &amp; P</span>
+          </span>
+        </button>
+
+        <p class="envelope-cta">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>TAP DOORS TO OPEN</span>
-        </div>
-      </button>
+          <span>TAP SEAL TO OPEN</span>
+        </p>
+      </div>
     </div>
   </div>
 
