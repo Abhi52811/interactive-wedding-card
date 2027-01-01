@@ -144,20 +144,13 @@ window.WEDDING_CONFIG = {
     subtitle: "One sacred bond, seven promises, countless moments of togetherness.",
     date: "SUNDAY, 25 JANUARY 2027",
     time: "EVENING",
-    venue: "Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur",
-    dressCode: "ROYAL TRADITIONAL",
-    swatchHex: "#6e1f2f"
+    venue: "Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur"
   },
 
-  rsvp: {
-    deadline: "15 January 2027",
-    // International format without '+' or spaces for WhatsApp deep links (optional)
-    whatsappNumber: "",
-    email: "",
+  closing: {
     hostNames: "Agarwal & Singhal Families",
     closingText:
-      "With folded hands and hearts full of joy, we await your gracious presence.",
-    messagePrefix: "Namaste! Confirming our RSVP for Swati & Parag's Wedding:"
+      "With folded hands and hearts full of joy, we await your gracious presence."
   },
 
   audio: {

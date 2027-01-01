@@ -240,6 +240,7 @@
       </div>
 
       <div id="scrollWrap" class="scroll-wrap">
+        <div id="scrollConfetti" class="scroll-confetti" aria-hidden="true"></div>
         <!-- Golden Rod -->
         <div class="scroll-rod" aria-hidden="true">
           <span class="scroll-rod__finial scroll-rod__finial--left"></span>
@@ -249,7 +250,6 @@
 
         <!-- Scroll Paper Body -->
         <div id="scrollPaper" class="scroll-paper">
-          <div id="scrollConfetti" class="scroll-confetti" aria-hidden="true"></div>
           <div class="scroll-paper__inner">
             <span class="card-rose card-rose--tl" aria-hidden="true"></span>
             <span class="card-rose card-rose--tr" aria-hidden="true"></span>
@@ -310,6 +310,49 @@
           </svg>
           ADD TO CALENDAR
         </button>
+      </div>
+    </section>
+
+    <!-- 2B. SCRATCH TO REVEAL -->
+    <section id="scratchSection" class="section scratch-section" aria-labelledby="scratchHeading">
+      <div class="section__header">
+        <p class="eyebrow">A LITTLE SURPRISE</p>
+        <h2 id="scratchHeading" class="section__title">Scratch to Reveal</h2>
+      </div>
+
+      <div id="scratchCard" class="scratch-card">
+        <div id="scratchReveal" class="scratch-reveal">
+          <span class="card-rose card-rose--tl" aria-hidden="true"></span>
+          <span class="card-rose card-rose--tr" aria-hidden="true"></span>
+          <span class="card-rose card-rose--bl" aria-hidden="true"></span>
+          <span class="card-rose card-rose--br" aria-hidden="true"></span>
+
+          <div class="scratch-reveal__motif" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" stroke="#c3a05c" stroke-width="1.2" stroke-dasharray="3 3" />
+              <path d="M25 20 C28 14, 36 14, 39 20 Z" stroke="#c3a05c" stroke-width="1.3" fill="#c3a05c" fill-opacity="0.16" />
+              <path d="M23 24 C17 23, 15 33, 21 36" stroke="#c3a05c" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M41 24 C47 23, 49 33, 43 36" stroke="#c3a05c" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M24 27 C24 20, 40 20, 40 27 C40 32, 35 34, 33 37 C31 40, 32 44, 35 45 C38 46, 40 43, 38 41" stroke="#c3a05c" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M20 50 Q32 55 44 50" stroke="#c3a05c" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <p class="scratch-reveal__monogram">S &amp; P</p>
+          <p class="scratch-reveal__date">25 January 2027</p>
+          <p class="scratch-reveal__note">See you soon!</p>
+        </div>
+
+        <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Scratch off foil to reveal the wedding date"></canvas>
+        <div id="scratchSparkles" class="scratch-sparkles" aria-hidden="true"></div>
+
+        <div id="scratchHint" class="scratch-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          <span>Scratch with your finger</span>
+        </div>
       </div>
     </section>
 
@@ -391,11 +434,6 @@
           <p id="receptionDate" class="reception-card__date">Sunday, 25 January 2027</p>
           <p id="receptionTime" class="reception-card__time">Evening Onwards</p>
           <p id="receptionVenue" class="reception-card__venue">Eden Garden and Resorts, Kesar Circle, Muhana Mandi Road, Jaipur</p>
-
-          <div class="dress-pill">
-            <span>DRESS CODE:</span>
-            <strong id="receptionDressCode">TRADITIONAL &amp; FESTIVE</strong>
-          </div>
         </div>
       </div>
     </section>
@@ -442,62 +480,7 @@
       </div>
     </section>
 
-    <!-- 7. RSVP & CLOSING -->
-    <section id="rsvp" class="section rsvp" aria-labelledby="rsvpHeading">
-      <div class="section__header">
-        <p class="eyebrow">KINDLY RESPOND</p>
-        <h2 id="rsvpHeading" class="section__title">Will You Join Us?</h2>
-        <p class="section__subtitle">We would be honoured to celebrate this joyous occasion with you</p>
-      </div>
-
-      <form id="rsvpForm" class="rsvp-form" novalidate>
-        <div class="form-group">
-          <label for="rsvpName" class="form-label">FULL NAME</label>
-          <input id="rsvpName" name="name" type="text" class="form-input" placeholder="e.g. Rohan &amp; Priya Mehta" required />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="rsvpAttending" class="form-label">ATTENDING</label>
-            <select id="rsvpAttending" name="attending" class="form-input">
-              <option value="Joyfully Accepts">Joyfully Accepts</option>
-              <option value="Regretfully Declines">Regretfully Declines</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="rsvpGuests" class="form-label">NUMBER OF GUESTS</label>
-            <select id="rsvpGuests" name="guests" class="form-input">
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5+">5+ Guests</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="rsvpMessage" class="form-label">BLESSINGS OR DIETARY NOTES (OPTIONAL)</label>
-          <textarea id="rsvpMessage" name="message" rows="3" class="form-input" placeholder="Share your wishes or any special notes..."></textarea>
-        </div>
-
-        <div class="rsvp-form__actions">
-          <button id="rsvpSubmitBtn" class="btn btn--wine btn--full" type="submit">
-            CONFIRM RSVP
-          </button>
-          <a id="rsvpWhatsappBtn" class="btn btn--gold btn--full" href="#" target="_blank" rel="noopener noreferrer">
-            RSVP VIA WHATSAPP
-          </a>
-        </div>
-
-        <div id="rsvpSuccess" class="rsvp-success" role="status" aria-live="polite">
-          <p class="rsvp-success__title">Thank You for Your Response!</p>
-          <p class="rsvp-success__text">Your RSVP has been noted. You can also send it directly on WhatsApp above.</p>
-        </div>
-      </form>
-    </section>
-
+    <!-- 7. CLOSING -->
     <footer id="closing" class="closing">
       <div class="closing__emblem" aria-hidden="true">
         <svg viewBox="0 0 80 80" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -36,7 +36,7 @@
     const wedding = cfg.wedding || {};
     const venue = cfg.venue || {};
     const reception = cfg.reception || {};
-    const rsvp = cfg.rsvp || {};
+    const closing = cfg.closing || {};
 
     const brideName = couple.bride || "Swati";
     const groomName = couple.groom || "Parag";
@@ -63,7 +63,6 @@
     setText("receptionDate", reception.date || "");
     setText("receptionTime", reception.time || "");
     setText("receptionVenue", reception.venue || "");
-    setText("receptionDressCode", `DRESS CODE: ${reception.dressCode || "ROYAL TRADITIONAL"}`);
 
     setText("locationVenueName", venue.name || "");
     setText("locationAddress", venue.fullAddress || "");
@@ -74,8 +73,8 @@
       }
     });
 
-    setText("closingFamilyNames", rsvp.hostNames || "");
-    setText("closingText", rsvp.closingText || "");
+    setText("closingFamilyNames", closing.hostNames || "");
+    setText("closingText", closing.closingText || "");
   }
 
   /* ------------------------------------------------------------------
@@ -368,21 +367,45 @@
   function spawnBurst(anchor) {
     if (!anchor || prefersReducedMotion) return;
     anchor.innerHTML = "";
-    const colors = ["#c3a05c", "#d98a96", "#6e1f2f", "#e4a828", "#f6ece5"];
-    for (let i = 0; i < 24; i++) {
+    const petalColors = ["#f4a6b8", "#e87a90", "#d4506a", "#f2b8c6"];
+    const foilColors = ["#d4af37", "#f3dfaa", "#c3a05c", "#e5c97b"];
+    const total = 56;
+
+    for (let i = 0; i < total; i++) {
       const piece = document.createElement("span");
-      piece.className = "confetti-piece";
-      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
-      const dist = 55 + Math.random() * 95;
-      piece.style.setProperty("--tx", `${(Math.cos(angle) * dist).toFixed(1)}px`);
-      piece.style.setProperty("--ty", `${(Math.sin(angle) * dist - 20).toFixed(1)}px`);
-      piece.style.setProperty("--rot", `${Math.round(Math.random() * 320)}deg`);
-      piece.style.background = colors[i % colors.length];
+      const isPetal = i % 3 !== 0;
+      piece.className = `confetti-piece ${isPetal ? "confetti-piece--petal" : "confetti-piece--foil"}`;
+
+      const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.35;
+      const dist = 65 + Math.random() * 155;
+      const tx = Math.cos(angle) * dist;
+      const ty = Math.sin(angle) * dist + 55 + Math.random() * 75;
+      const rot = Math.round((Math.random() - 0.5) * 640);
+
+      piece.style.setProperty("--tx", `${tx.toFixed(1)}px`);
+      piece.style.setProperty("--ty", `${ty.toFixed(1)}px`);
+      piece.style.setProperty("--rot", `${rot}deg`);
+      piece.style.animationDuration = `${(1.45 + Math.random() * 0.95).toFixed(2)}s`;
+      piece.style.animationDelay = `${(Math.random() * 0.18).toFixed(2)}s`;
+
+      if (isPetal) {
+        const w = 10 + Math.random() * 7;
+        piece.style.width = `${w.toFixed(1)}px`;
+        piece.style.height = `${(w * 1.35).toFixed(1)}px`;
+        piece.style.borderRadius = "75% 15% 75% 15%";
+        piece.style.background = petalColors[i % petalColors.length];
+      } else {
+        piece.style.width = `${(5 + Math.random() * 4).toFixed(1)}px`;
+        piece.style.height = `${(11 + Math.random() * 7).toFixed(1)}px`;
+        piece.style.borderRadius = "2px";
+        piece.style.background = foilColors[i % foilColors.length];
+      }
       anchor.appendChild(piece);
     }
+
     window.setTimeout(() => {
       anchor.innerHTML = "";
-    }, 1200);
+    }, 2600);
   }
 
   function initScrollUnroll() {
@@ -652,10 +675,14 @@
           <h3 class="festivity-card__title">${escapeHtml(ev.name)}</h3>
           <p class="festivity-card__meta">${escapeHtml(ev.day)} · ${escapeHtml(ev.time)}</p>
           <p class="festivity-card__venue">${escapeHtml(ev.venue)}</p>
-          <div class="festivity-card__dress">
-            <span class="dress-swatch" style="background:${escapeHtml(ev.swatchHex || "#c3a05c")}"></span>
-            <span>${escapeHtml(ev.dressCode || "")}</span>
-          </div>
+          ${
+            ev.dressCode
+              ? `<div class="festivity-card__dress">
+                  <span class="dress-swatch" style="background:${escapeHtml(ev.swatchHex || "#c3a05c")}"></span>
+                  <span>${escapeHtml(ev.dressCode)}</span>
+                </div>`
+              : ""
+          }
         </div>
       `
     });
@@ -678,9 +705,163 @@
   }
 
   /* ------------------------------------------------------------------
-   * 9. Copy Address + Toast + Interactive RSVP / WhatsApp
+   * 8b. Interactive Scratch-to-Reveal Foil Card
    * ------------------------------------------------------------------ */
-  function initLocationAndRsvp() {
+  function initScratchCard() {
+    const card = $("scratchCard");
+    const canvas = $("scratchCanvas");
+    const hint = $("scratchHint");
+    if (!card || !canvas) return;
+
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+
+    let isRevealed = false;
+    let isDrawing = false;
+    let lastPt = null;
+    let moveCount = 0;
+
+    function drawFoilSurface() {
+      if (isRevealed) return;
+      const w = canvas.clientWidth || 320;
+      const h = canvas.clientHeight || 190;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+
+      // Champagne-silver & gold metallic foil gradient
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#cfc5b7");
+      grad.addColorStop(0.28, "#efe7db");
+      grad.addColorStop(0.52, "#c6b292");
+      grad.addColorStop(0.78, "#ece2d3");
+      grad.addColorStop(1, "#bfa988");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle diagonal shimmer texture
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+      ctx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 14) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h * 0.6, h);
+        ctx.stroke();
+      }
+
+      // Subtle embossed foil border & emblem
+      ctx.strokeStyle = "rgba(110, 31, 47, 0.22)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(10, 10, w - 20, h - 20);
+
+      ctx.fillStyle = "rgba(110, 31, 47, 0.55)";
+      ctx.font = "600 11px Montserrat, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦  SCRATCH TO REVEAL  ✦", w / 2, h / 2);
+    }
+
+    function getLocalPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function scratchLine(from, to) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(to.x, to.y, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function checkScratchProgress() {
+      if (isRevealed) return;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      let sampled = 0;
+      // Sample every 16th pixel for fast mobile performance
+      for (let i = 3; i < data.length; i += 64) {
+        sampled++;
+        if (data[i] < 64) cleared++;
+      }
+      if (sampled > 0 && cleared / sampled >= 0.45) {
+        isRevealed = true;
+        canvas.classList.add("is-revealed");
+        card.classList.add("is-revealed");
+        if (hint) hint.classList.add("is-hidden");
+        let burstHost = card.querySelector(".scratch-burst");
+        if (!burstHost) {
+          burstHost = document.createElement("div");
+          burstHost.className = "scroll-confetti scratch-burst";
+          burstHost.setAttribute("aria-hidden", "true");
+          card.appendChild(burstHost);
+        }
+        spawnBurst(burstHost);
+      }
+    }
+
+    canvas.style.touchAction = "none";
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isRevealed) return;
+      isDrawing = true;
+      lastPt = getLocalPoint(e);
+      scratchLine(lastPt, lastPt);
+      if (hint) hint.classList.add("is-hidden");
+      if (canvas.setPointerCapture) {
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || isRevealed || !lastPt) return;
+      const pt = getLocalPoint(e);
+      scratchLine(lastPt, pt);
+      lastPt = pt;
+      moveCount++;
+      if (moveCount % 8 === 0) checkScratchProgress();
+    });
+
+    const endStroke = () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      checkScratchProgress();
+    };
+
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    drawFoilSurface();
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => {
+        if (!isRevealed) drawFoilSurface();
+      });
+      ro.observe(card);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * 9. Copy Address + Toast
+   * ------------------------------------------------------------------ */
+  function initLocation() {
     const copyBtn = $("copyAddressBtn");
     const toast = $("toast");
     let toastTimer = null;
@@ -716,55 +897,6 @@
         }
       });
     }
-
-    const form = $("rsvpForm");
-    const waBtn = $("rsvpWhatsappBtn");
-    const successEl = $("rsvpSuccess");
-
-    function buildWhatsappUrl() {
-      const rsvp = cfg.rsvp || {};
-      const name = ($("rsvpName")?.value || "").trim() || "Guest";
-      const guests = ($("rsvpGuests")?.value || "1").trim();
-      const attending = ($("rsvpAttending")?.value || "Joyfully Accepts").trim();
-      const note = ($("rsvpMessage")?.value || "").trim();
-
-      const lines = [
-        rsvp.messagePrefix || "Namaste! Confirming our RSVP:",
-        `Name: ${name}`,
-        `Response: ${attending}`,
-        `Guests: ${guests}`,
-        note ? `Note: ${note}` : ""
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      const num = String(rsvp.whatsappNumber || "").replace(/\D/g, "");
-      return `https://wa.me/${num}?text=${encodeURIComponent(lines)}`;
-    }
-
-    if (waBtn) {
-      waBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        window.open(buildWhatsappUrl(), "_blank", "noopener,noreferrer");
-      });
-    }
-
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = ($("rsvpName")?.value || "").trim();
-        if (!name) {
-          $("rsvpName")?.focus();
-          showToast("Please enter your name");
-          return;
-        }
-        if (successEl) {
-          successEl.textContent = `Thank you, ${name}! Your RSVP is ready — opening WhatsApp.`;
-          successEl.classList.add("is-visible");
-        }
-        window.open(buildWhatsappUrl(), "_blank", "noopener,noreferrer");
-      });
-    }
   }
 
   /* ------------------------------------------------------------------
@@ -776,8 +908,9 @@
     initBookCover(audioCtrl);
     initParallaxAndPetals();
     initScrollUnroll();
+    initScratchCard();
     initCountdownAndCalendar();
     initCarousels();
-    initLocationAndRsvp();
+    initLocation();
   });
 })();
