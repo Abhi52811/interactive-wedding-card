@@ -95,7 +95,7 @@ window.WEDDING_CONFIG = {
       time: "Evening",
       venue: "Eden Garden and Resorts, Jaipur",
       dressCode: "Royal Traditional",
-      swatchHex: "#6e1f2f",
+      swatchHex: "#144d38",
       description:
         "One sacred bond, seven promises, countless moments of togetherness."
     }
