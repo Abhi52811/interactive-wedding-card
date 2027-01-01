@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  --bg-paper: #f4f7f3;
+  --bg-paper: #f9f7ea;
   --bg-card: #fbfcf9;
   --emerald: #144d38;
   --emerald-dark: #0f3a2a;
@@ -40,9 +40,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg-paper);
+  background-color: #f9f7ea;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(20, 77, 56, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 18% 12%, rgba(243, 239, 220, 0.9) 0%, transparent 48%),
     radial-gradient(circle at 84% 78%, rgba(201, 166, 91, 0.12) 0%, transparent 45%);
   color: var(--text-main);
   font-family: var(--font-sans);
@@ -496,16 +496,36 @@ button {
   overflow: hidden;
 }
 
-.marigold-garland {
+.corner-ornament {
   position: absolute;
-  top: -4px;
-  width: clamp(62px, 14vw, 96px);
+  width: clamp(96px, 22vw, 185px);
   height: auto;
-  opacity: 0.88;
+  opacity: 0.78;
+  pointer-events: none;
 }
 
-.marigold-garland--left { left: 0; }
-.marigold-garland--right { right: 0; }
+.corner-ornament--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.corner-ornament--tr {
+  top: 8px;
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+.corner-ornament--bl {
+  bottom: 8px;
+  left: 8px;
+  transform: scaleY(-1);
+}
+
+.corner-ornament--br {
+  bottom: 8px;
+  right: 8px;
+  transform: scale(-1);
+}
 
 /* ==========================================================================
    Main Invitation Container
