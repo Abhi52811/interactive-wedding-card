@@ -306,49 +306,48 @@
   }
 
   /* ------------------------------------------------------------------
-   * 6. Capped 24-Piece CSS-Only Burst (Gold Sparkles & Petals)
+   * 6. 48-Piece CSS-Only Confetti & Petal Burst (Gold, Emerald, Ivory, Rose)
    * ------------------------------------------------------------------ */
   function spawnBurst(anchor) {
     if (!anchor || prefersReducedMotion) return;
     anchor.innerHTML = "";
-    const petalColors = ["#f4a6b8", "#e87a90", "#d4506a"];
-    const goldColors = ["#d4af37", "#f3dfaa", "#c9a65b"];
-    const total = 24;
+    const petalColors = ["#f4a6b8", "#e87a90", "#fbfcf9"];
+    const foilColors = ["#e8c97b", "#d4af37", "#1d6b4e", "#fbfcf9"];
+    const total = 48;
 
     for (let i = 0; i < total; i++) {
       const piece = document.createElement("span");
-      const isPetal = i % 2 === 0;
+      const isPetal = i % 3 === 0;
       piece.className = `confetti-piece ${isPetal ? "confetti-piece--petal" : "confetti-piece--foil"}`;
 
-      const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.3;
-      const dist = 55 + Math.random() * 115;
-      const tx = Math.cos(angle) * dist;
-      const ty = Math.sin(angle) * dist + 35 + Math.random() * 55;
-      const rot = Math.round((Math.random() - 0.5) * 480);
+      const tx = (Math.random() - 0.5) * 360; // -180..180px
+      const ty = -160 + Math.random() * 300;   // -160..140px
+      const rot = Math.round((Math.random() - 0.5) * 720);
 
       piece.style.setProperty("--tx", `${tx.toFixed(1)}px`);
       piece.style.setProperty("--ty", `${ty.toFixed(1)}px`);
       piece.style.setProperty("--rot", `${rot}deg`);
-      piece.style.animationDuration = `${(1.2 + Math.random() * 0.7).toFixed(2)}s`;
+      piece.style.animationDuration = `${(1.5 + Math.random() * 0.55).toFixed(2)}s`;
+      piece.style.animationDelay = `${(Math.random() * 0.14).toFixed(2)}s`;
 
       if (isPetal) {
-        const w = 9 + Math.random() * 5;
+        const w = 11 + Math.random() * 5;
         piece.style.width = `${w.toFixed(1)}px`;
         piece.style.height = `${(w * 1.3).toFixed(1)}px`;
         piece.style.borderRadius = "75% 15% 75% 15%";
         piece.style.background = petalColors[i % petalColors.length];
       } else {
-        piece.style.width = "6px";
-        piece.style.height = "12px";
+        piece.style.width = `${(6 + Math.random() * 4).toFixed(1)}px`;
+        piece.style.height = `${(12 + Math.random() * 6).toFixed(1)}px`;
         piece.style.borderRadius = "2px";
-        piece.style.background = goldColors[i % goldColors.length];
+        piece.style.background = foilColors[i % foilColors.length];
       }
       anchor.appendChild(piece);
     }
 
     window.setTimeout(() => {
       anchor.innerHTML = "";
-    }, 2000);
+    }, 2200);
   }
 
   /* ------------------------------------------------------------------
