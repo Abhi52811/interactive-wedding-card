@@ -960,7 +960,7 @@ button {
 }
 
 /* ==========================================================================
-   3 & 4. 3D Carousels (NO filter: blur() for 60fps!)
+   3. 3D Carousel (Wedding Festivities — NO filter: blur() for 60fps!)
    ========================================================================== */
 
 .carousel {
@@ -977,12 +977,7 @@ button {
   transform-style: preserve-3d;
 }
 
-.carousel--story .carousel__track {
-  height: 390px;
-}
-
-.festivity-card,
-.story-card {
+.festivity-card {
   position: absolute;
   top: 0;
   left: 50%;
@@ -994,29 +989,25 @@ button {
   cursor: pointer;
 }
 
-.festivity-card.is-active,
-.story-card.is-active {
+.festivity-card.is-active {
   z-index: 3;
   opacity: 1;
   transform: translate3d(-50%, 0, 0) scale(1);
 }
 
-.festivity-card.is-prev,
-.story-card.is-prev {
+.festivity-card.is-prev {
   z-index: 2;
   opacity: 0.52;
   transform: translate3d(calc(-50% - 62%), 10px, -120px) rotateY(10deg) scale(0.84);
 }
 
-.festivity-card.is-next,
-.story-card.is-next {
+.festivity-card.is-next {
   z-index: 2;
   opacity: 0.52;
   transform: translate3d(calc(-50% + 62%), 10px, -120px) rotateY(-10deg) scale(0.84);
 }
 
-.festivity-card.is-hidden,
-.story-card.is-hidden {
+.festivity-card.is-hidden {
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -1114,61 +1105,6 @@ button {
   border-radius: 50%;
   border: 1px solid rgba(20, 77, 56, 0.25);
   flex-shrink: 0;
-}
-
-/* Story Card — Emerald Arch Frame */
-.story-card {
-  border-radius: 180px 180px 20px 20px;
-  background: var(--emerald);
-  border: 2px solid var(--gold);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
-}
-
-.story-card__media {
-  position: relative;
-  flex: 1;
-  border-radius: 172px 172px 14px 14px;
-  overflow: hidden;
-  background: #edf3ee;
-}
-
-.story-card__media svg {
-  width: 100%;
-  height: 100%;
-}
-
-.story-card__caption-pill {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  width: calc(100% - 24px);
-  padding: 0.6rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(251, 252, 249, 0.95);
-  border: 1px solid var(--gold);
-  text-align: center;
-  box-shadow: 0 6px 16px rgba(15, 58, 42, 0.16);
-}
-
-.story-card__year {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--gold-dark);
-}
-
-.story-card__caption {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--emerald);
 }
 
 /* Carousel Nav & Dots */

@@ -101,44 +101,6 @@ window.WEDDING_CONFIG = {
     }
   ],
 
-  story: [
-    {
-      id: "story-1",
-      year: "24 Jan 2027",
-      title: "Haldi & Morning Blessings",
-      sceneType: "haldi-bloom",
-      location: "Jaipur",
-      caption: "Haldi on Our Hands, Happiness in Our Hearts!"
-    },
-    {
-      id: "story-2",
-      year: "24 Jan 2027",
-      title: "Mahila Sangeet",
-      sceneType: "sangeet-night",
-      location: "Jaipur",
-      caption:
-        "An evening of music, dance and melodies celebrating two hearts becoming one."
-    },
-    {
-      id: "story-3",
-      year: "25 Jan 2027",
-      title: "Eden Garden & Resorts",
-      sceneType: "jaipur-palace",
-      location: "Kesar Circle, Jaipur",
-      caption:
-        "Surrounded by family blessings, marigold blooms, and timeless traditions."
-    },
-    {
-      id: "story-4",
-      year: "25 Jan 2027",
-      title: "Seven Sacred Promises",
-      sceneType: "sacred-vows",
-      location: "The Wedding",
-      caption:
-        "One sacred bond, seven promises, countless moments of togetherness."
-    }
-  ],
-
   reception: {
     title: "Wedding Celebration",
     subtitle: "One sacred bond, seven promises, countless moments of togetherness.",

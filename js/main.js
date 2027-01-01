@@ -621,16 +621,6 @@
     return svgs[type] || svgs.pheras;
   }
 
-  function getStorySvg(sceneType) {
-    const scenes = {
-      "haldi-bloom": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f4f7f3"/><circle cx="110" cy="78" r="46" fill="#e9f0ea" stroke="#c9a65b" stroke-width="1.4"/><circle cx="110" cy="78" r="34" fill="#e9b949" opacity="0.22"/><path d="M74 96 Q110 132 146 96" fill="none" stroke="#c9a65b" stroke-width="2"/><circle cx="88" cy="74" r="10" fill="#e4a828" opacity="0.88"/><circle cx="110" cy="62" r="12" fill="#144d38" opacity="0.82"/><circle cx="132" cy="74" r="10" fill="#e4a828" opacity="0.88"/><path d="M96 112 Q110 100 124 112" fill="none" stroke="#144d38" stroke-width="2" stroke-linecap="round"/></svg>`,
-      "sangeet-night": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#eef3ee"/><path d="M40 155 V75 Q110 22 180 75 V155 Z" fill="#144d38" opacity="0.94"/><circle cx="76" cy="68" r="2.2" fill="#f3dfaa"/><circle cx="144" cy="64" r="2.5" fill="#f3dfaa"/><circle cx="110" cy="48" r="2" fill="#fbfcf9"/><path d="M92 114 V82 L126 74 V106" fill="none" stroke="#c9a65b" stroke-width="2.6" stroke-linecap="round"/><circle cx="86" cy="116" r="7" fill="#c9a65b"/><circle cx="120" cy="108" r="7" fill="#c9a65b"/></svg>`,
-      "jaipur-palace": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#f4f7f3"/><circle cx="164" cy="46" r="18" fill="#c9a65b" opacity="0.38"/><path d="M32 142 V88 L56 68 L80 88 V142 M80 142 V74 L110 48 L140 74 V142 M140 142 V88 L164 68 L188 88 V142 Z" fill="#d7e2d9" stroke="#144d38" stroke-width="1.3"/><path d="M98 142 V108 A12 12 0 0 1 122 108 V142 Z" fill="#144d38"/><path d="M24 142 H196" stroke="#c9a65b" stroke-width="2" stroke-linecap="round"/></svg>`,
-      "sacred-vows": `<svg viewBox="0 0 220 180" aria-hidden="true"><rect width="220" height="180" fill="#eef3ee"/><circle cx="110" cy="86" r="48" fill="none" stroke="#c9a65b" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M62 142 V76 Q110 34 158 76 V142" fill="none" stroke="#144d38" stroke-width="2"/><path d="M110 64 C122 82 126 98 110 116 C94 98 98 82 110 64 Z" fill="#d97706" opacity="0.88"/><path d="M110 78 C117 90 118 102 110 114 C102 102 103 90 110 78 Z" fill="#fbbf24"/><path d="M84 122 H136" stroke="#144d38" stroke-width="3" stroke-linecap="round"/></svg>`
-    };
-    return scenes[sceneType] || scenes["haldi-bloom"];
-  }
-
   function createCarousel({ trackId, dotsId, prevId, nextId, cardClass, items, renderCard }) {
     const track = $(trackId);
     const dotsWrap = $(dotsId);
@@ -740,22 +730,6 @@
                 </div>`
               : ""
           }
-        </div>
-      `
-    });
-
-    createCarousel({
-      trackId: "storyTrack",
-      dotsId: "storyDots",
-      prevId: "storyPrev",
-      nextId: "storyNext",
-      cardClass: "story-card",
-      items: cfg.story || [],
-      renderCard: (st) => `
-        <div class="story-card__media">${getStorySvg(st.sceneType)}</div>
-        <div class="story-card__caption-pill">
-          <span class="story-card__year">${escapeHtml(st.year || "")} · ${escapeHtml(st.location || "")}</span>
-          <p class="story-card__caption">${escapeHtml(st.title || "")} — ${escapeHtml(st.caption || "")}</p>
         </div>
       `
     });
