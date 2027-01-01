@@ -526,44 +526,76 @@
     }
 
     const calBtn = $("addToCalendarBtn");
+    const calOptions = $("calendarOptions");
+    const googleLink = $("googleCalLink");
+    const icsBtn = $("icsDownloadBtn");
+
+    const couple = cfg.couple || {};
+    const venue = cfg.venue || {};
+    const start = new Date(Number.isNaN(targetMs) ? "2027-01-25T19:00:00+05:30" : targetMs);
+    const end = new Date(start.getTime() + (wedding.durationHours || 5) * 3600000);
+    const toCalDate = (d) =>
+      d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
+    const title = `${couple.bride || "Swati"} & ${couple.groom || "Parag"} — Wedding`;
+    const location = venue.fullAddress || venue.name || "Jaipur";
+    const desc = `${couple.title || "Shubh Vivaah"} · ${venue.mapsUrl || ""}`;
+
+    if (googleLink) {
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: title,
+        dates: `${toCalDate(start)}/${toCalDate(end)}`,
+        location,
+        details: desc
+      });
+      googleLink.setAttribute(
+        "href",
+        `https://calendar.google.com/calendar/render?${params.toString()}`
+      );
+    }
+
+    function downloadIcs() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ShubhVivaah//WeddingInvitation//EN",
+        "BEGIN:VEVENT",
+        `UID:${Date.now()}@wedding-invitation`,
+        `DTSTAMP:${toCalDate(new Date())}`,
+        `DTSTART:${toCalDate(start)}`,
+        `DTEND:${toCalDate(end)}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${location}`,
+        `DESCRIPTION:${desc}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(couple.bride || "swati").toLowerCase()}-${(couple.groom || "parag").toLowerCase()}-wedding.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    if (icsBtn) {
+      icsBtn.addEventListener("click", downloadIcs);
+    }
+
     if (calBtn) {
+      calBtn.setAttribute("aria-expanded", "false");
       calBtn.addEventListener("click", () => {
-        const couple = cfg.couple || {};
-        const venue = cfg.venue || {};
-        const start = new Date(Number.isNaN(targetMs) ? "2027-01-25T19:00:00+05:30" : targetMs);
-        const end = new Date(start.getTime() + (wedding.durationHours || 5) * 3600000);
-        const toIcsDate = (d) =>
-          d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-
-        const title = `${couple.bride || "Swati"} & ${couple.groom || "Parag"} — Wedding`;
-        const location = venue.fullAddress || venue.name || "Jaipur";
-        const desc = `${couple.title || "Shubh Vivaah"} · ${venue.mapsUrl || ""}`;
-
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//ShubhVivaah//WeddingInvitation//EN",
-          "BEGIN:VEVENT",
-          `UID:${Date.now()}@wedding-invitation`,
-          `DTSTAMP:${toIcsDate(new Date())}`,
-          `DTSTART:${toIcsDate(start)}`,
-          `DTEND:${toIcsDate(end)}`,
-          `SUMMARY:${title}`,
-          `LOCATION:${location}`,
-          `DESCRIPTION:${desc}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${(couple.bride || "swati").toLowerCase()}-${(couple.groom || "parag").toLowerCase()}-wedding.ics`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
+        if (calOptions) {
+          const isOpen = calOptions.classList.toggle("is-open");
+          calBtn.setAttribute("aria-expanded", String(isOpen));
+        } else {
+          downloadIcs();
+        }
       });
     }
   }

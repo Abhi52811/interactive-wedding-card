@@ -17,3 +17,6 @@ desktop.ini
 
 # Node / local dev tooling (not required to run the site)
 node_modules/
+
+.vercel
+.env*
